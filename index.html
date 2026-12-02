@@ -2953,7 +2953,7 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
 #inicio button.dragon{width:100%;border:0!important;border-radius:16px;box-shadow:none!important;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:none;transition:none}
 #inicio button.dragon:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 #inicio button.dragon:hover,#inicio button.dragon:active{transform:none;box-shadow:none!important;background:transparent}
-#inicio button.dragon .dr{pointer-events:none;user-select:none;transform-origin:50% 85%}
+#inicio button.dragon .dr{pointer-events:none;user-select:none;position:relative;top:8px;transform-origin:50% 85%}
 @keyframes ken-hero-roar{0%,100%{transform:translateY(0) scale(1) rotate(0)}14%{transform:translateY(-5px) scale(1.055) rotate(-1deg)}26%{transform:translateY(-5px) scale(1.055) rotate(1.3deg)}40%{transform:translateY(-4px) scale(1.05) rotate(-1.3deg)}56%{transform:translateY(-3px) scale(1.04) rotate(1deg)}72%{transform:translateY(-1px) scale(1.025) rotate(-.5deg)}}
 #inicio .dragon.is-roaring .dr{animation:ken-hero-roar 1.35s ease-in-out}
 @media(prefers-reduced-motion:reduce){#inicio .dragon.is-roaring .dr{animation:none}}
@@ -3049,7 +3049,7 @@ body>.store-shell-header{isolation:isolate;position:sticky;top:0;min-height:56px
 /* El movimiento acompaña al rugido de 2,47 segundos, sin alterar el tamaño del bloque. */
 #inicio button.dragon{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #inicio button.dragon:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
-#inicio button.dragon .dr{pointer-events:none;user-select:none;transform-origin:50% 85%}
+#inicio button.dragon .dr{pointer-events:none;user-select:none;position:relative;top:8px;transform-origin:50% 85%}
 @keyframes ken-real-dragon-roar{0%,100%{transform:translateY(0) scale(1) rotate(0)}12%{transform:translateY(-4px) scale(1.05) rotate(-.7deg)}24%{transform:translateY(-4px) scale(1.05) rotate(.8deg)}38%{transform:translateY(-3px) scale(1.045) rotate(-.8deg)}54%{transform:translateY(-2px) scale(1.035) rotate(.6deg)}72%{transform:translateY(-1px) scale(1.02) rotate(-.3deg)}}
 #inicio .dragon.is-roaring .dr{animation:ken-real-dragon-roar 2.5s ease-out}
 @media(prefers-reduced-motion:reduce){#inicio .dragon.is-roaring .dr{animation:none}}
