@@ -2893,7 +2893,19 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
   requestAnimationFrame(tick);
 })();
 </script>
-</body>
+<style>
+/* Animación ambiental del dragón y la piedra de lava */
+#inicio .dragon:not(.is-roaring) .dr{animation:ken-dragon-breath 4.6s ease-in-out infinite}
+@keyframes ken-dragon-breath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.008)}}
+#inicio .dragon-pedestal{animation:ken-lava-pulse 3.8s ease-in-out infinite}
+@keyframes ken-lava-pulse{0%,100%{filter:drop-shadow(0 8px 10px #1d0c0d66) brightness(1)}50%{filter:drop-shadow(0 0 13px #ff3b0b80) brightness(1.12)}}
+#inicio .dragon-pedestal::before,#inicio .dragon-pedestal::after{content:"";position:absolute;z-index:3;bottom:52%;width:4px;height:4px;background:#ffb348;opacity:0;pointer-events:none;box-shadow:0 0 6px 2px #ff4a12}
+#inicio .dragon-pedestal::before{left:27%;animation:ken-lava-spark 3.7s steps(5,end) infinite}
+#inicio .dragon-pedestal::after{right:30%;animation:ken-lava-spark 4.4s steps(5,end) 1.5s infinite}
+@keyframes ken-lava-spark{0%,22%,100%{opacity:0;transform:translateY(8px) scale(.6)}32%{opacity:1}72%{opacity:.9}88%{opacity:0;transform:translateY(-22px) scale(.25)}}
+@keyframes ken-real-dragon-roar{0%,100%{transform:translateY(0) scale(1) scaleX(1) rotate(0)}12%{transform:translateY(-4px) scale(1.05) scaleX(1.035) rotate(-.7deg)}24%{transform:translateY(-4px) scale(1.05) scaleX(1.045) rotate(.8deg)}38%{transform:translateY(-3px) scale(1.045) scaleX(1.025) rotate(-.8deg)}54%{transform:translateY(-2px) scale(1.035) scaleX(1.02) rotate(.6deg)}72%{transform:translateY(-1px) scale(1.02) scaleX(1.01) rotate(-.3deg)}}
+@media(prefers-reduced-motion:reduce){#inicio .dragon:not(.is-roaring) .dr,#inicio .dragon-pedestal,#inicio .dragon-pedestal::before,#inicio .dragon-pedestal::after{animation:none!important}}
+</style></body>
 </html>
 
 <style>
