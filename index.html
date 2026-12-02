@@ -1230,6 +1230,27 @@ body>.sec:has(.steps)>h2{margin-bottom:10px!important;padding-bottom:8px!importa
  .faq summary:before{display:inline-grid;place-items:center;flex:0 0 18px;width:18px;height:18px;margin-right:7px;border-radius:5px;background:#f8eeea;color:#b3261e;font-size:.82rem}
  .faq details p{padding:0 9px 8px 34px!important;font-size:.76rem;line-height:1.4}
 }
+
+/* Bloques inferiores más compactos en móvil */
+@media(max-width:640px){
+ .trust{margin-top:10px!important;padding:8px 11px!important;border-top-width:2px!important;border-bottom-width:2px!important}
+ .trust .in{padding:4px 1px!important;gap:6px!important}
+ .trust h2{margin:0!important;font-size:clamp(.88rem,3.8vw,1rem)!important;line-height:1.15!important}
+ .trust p{margin:0!important;font-size:.74rem!important;line-height:1.32!important}
+ .trust .chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;margin-top:1px!important}
+ .trust .chips span{justify-content:center;min-width:0;padding:6px 3px!important;border-width:1px!important;border-radius:8px;text-align:center;font-size:clamp(.56rem,2.25vw,.66rem)!important;line-height:1.18!important;box-shadow:1px 1px 0 var(--ac)!important}
+ .band{margin-top:8px!important;border-top-width:2px!important;border-bottom-width:2px!important}
+ .band .in{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px!important;padding:10px 12px!important}
+ .band .in>div{min-width:0}
+ .band h2{font-size:clamp(.96rem,4vw,1.12rem)!important;line-height:1.12!important}
+ .band p{max-width:34ch;font-size:.74rem!important;line-height:1.3!important}
+ .band .btn{width:auto!important;min-width:104px;padding:7px 10px!important;font-size:.72rem!important;white-space:nowrap}
+ #pie-tienda{gap:8px!important;padding:12px 10px 10px!important}
+ #pie-tienda .brand{margin:0!important;font-size:.86rem!important}
+ #pie-tienda .links{width:100%;justify-content:stretch!important;gap:5px!important}
+ #pie-tienda .links button{flex:1 1 0;min-width:0;min-height:34px;padding:5px 3px!important;border-width:1px!important;border-radius:7px;font-size:clamp(.56rem,2.1vw,.65rem)!important;line-height:1.15!important}
+ #pie-tienda>p{padding-top:7px!important;font-size:.67rem!important}
+}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
