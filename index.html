@@ -2409,11 +2409,26 @@ async function send(id){
 }
 function waLink(o,mode='qr',product=null){ // Pedido detallado para el WhatsApp del administrador
   const item=product||prod(o.pid)||prod(o.product_id)||{};
-  const duration=accessDurationLabel(item.accessDuration);
-  const benefits=Array.isArray(item.pills)?item.pills.map(value=>String(value||'').trim()).filter(Boolean).join(', '):'';
-  const paymentNote=mode==='whatsapp'?'Quiero coordinar el pago y la entrega por WhatsApp.':'Pagué con QR/Yape/Plin y adjunto la captura del comprobante en este chat.';
-  const status=mode==='whatsapp'?'Pendiente de coordinar el pago':'Pendiente de verificar el pago';
-  const t=`🛒 *NUEVO PEDIDO – Ken Store*\nN.º de orden: ${o.id}\nCliente: ${o.name}${o.email?'\nCorreo: '+o.email:''}${o.wa?'\nWhatsApp: '+o.wa:''}\nContacto: responde a este chat de WhatsApp.\nProducto: ${o.pn}${o.plan_name?'\nPlan: '+o.plan_name:''}\nCategoría: ${o.cat}${o.sub?' / '+o.sub:''}${duration?'\nDuración: '+duration:''}${item.t?'\nTipo: '+item.t:''}${benefits?'\nIncluye: '+benefits:''}\nMonto: ${money(o.price)}\n${o.extra?(o.extraLabel||o.extra_label||'Dato de entrega')+': '+o.extra+'\n':''}Fecha: ${fdate(o.date)}\nEstado: ${o.price>0?status:'Regalo de bienvenida (sin pago)'}${o.late_checkout?' (reserva vencida, revisión manual)':''}\n${o.price>0?paymentNote:'Regalo de bienvenida (sin pago)'}`;
+  const displayLabel=value=>String(value||'').toLocaleLowerCase('es-PE')
+    .replace(/(^|[^\p{L}\p{N}])(\p{L})/gu,(_,separator,letter)=>separator+letter.toLocaleUpperCase('es-PE'))
+    .replace(/\bIa\b/g,'IA').replace(/\bTv\b/g,'TV').replace(/\bVpn\b/g,'VPN').replace(/\bApk\b/g,'APK');
+  const category=[item.c||o.cat,item.s||o.sub].filter(Boolean).map(displayLabel).join(' · ');
+  const type=displayLabel(item.t||o.t||'');
+  const productMeta=[category,type].filter(Boolean).join(' – ');
+  const productName=(o.pn||item.n||'Producto')+(o.plan_name?' · '+o.plan_name:'');
+  const status=o.price===0?'Regalo de bienvenida (sin pago)':o.late_checkout?'Pendiente de revisión manual':mode==='whatsapp'?'Pendiente de pago':'Pendiente de verificar el pago';
+  const closing=mode==='whatsapp'?'Quedo atento para coordinar el pago y la entrega por WhatsApp.':'Adjunto el comprobante para verificar el pago y coordinar la entrega por WhatsApp.';
+  const lines=[
+    `✨ *Pedido #${o.id} – Ken Store*`,
+    `• *Cliente:* ${o.name||'Cliente'}${o.email?' ('+o.email+')':''}`,
+    `• *Producto:* ${productName}${productMeta?' ('+productMeta+')':''}`,
+    `• *Monto:* ${money(o.price)}`,
+    `• *Fecha:* ${fdate(o.date)}`,
+    `• *Estado:* ${status}`,
+    ...(o.extra?[`• *${o.extraLabel||o.extra_label||'Dato para entregar'}:* ${o.extra}`]:[]),
+    '',closing
+  ];
+  const t=lines.join('\n');
   return 'https://wa.me/'+String(CFG.WA).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
 }
 function doneM(o,mode=checkoutMode){ // Confirmación y envío a WhatsApp
