@@ -2334,6 +2334,8 @@ function payM(id){ // Mostrar el detalle del pedido y continuar por WhatsApp
   confirmM(id);
 }
 function orderField(product){
+  if(product.c==='TikTok'&&/\bmonedas\b/i.test(product.n||''))
+    return {l:'Usuario o enlace de perfil de TikTok',ph:'@usuario o enlace de perfil',help:'Revisa que el usuario o enlace de perfil sea correcto.'};
   switch(product.t){
     case 'Perfil':
     case 'Cuenta completa':
