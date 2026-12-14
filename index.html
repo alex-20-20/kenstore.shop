@@ -2319,8 +2319,11 @@ async function proceed(id,planId=null){
     if(!visibleProduct(p)||p.st===0)return toast('Este producto no está disponible.');
     if(!planId&&storePlans(p).length){chooseProductPlan(p);return}
     if(p.p===0&&await API.hasOrder(id))return toast('Ya reclamaste este regalo.');
-    const quote=await kenResult(storeClient.rpc('ken_reserve_product_plan',{product:id,selected_plan:planId,guest_token:checkoutGuestToken()}));
-    resumeCheckout(quote,p);
+    const guestToken=checkoutGuestToken();
+    const quote=await kenResult(storeClient.rpc('ken_reserve_product_plan',{product:id,selected_plan:planId,guest_token:guestToken}));
+    // La RPC actual no incluye guest_token en su respuesta. Conservamos el token
+    // enviado para que ken_submit_checkout pueda localizar exactamente la reserva.
+    resumeCheckout({...quote,guest_token:quote.guest_token||guestToken},p);
     refreshAvailableStock();
   }catch(error){
     toast(/KEN_RESERVATION_LIMIT/.test(error.message)?'Tienes 5 reservas vigentes. Finaliza una o espera a que venza.':/KEN_OUT_OF_STOCK|KEN_UNAVAILABLE/.test(error.message)?'Sin unidades disponibles en este momento.':'No se pudo reservar el producto. Intenta de nuevo.');
