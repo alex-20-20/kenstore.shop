@@ -6,6 +6,7 @@
 <link rel="manifest" href="/ken-catalog.webmanifest">
 <link rel="apple-touch-icon" href="/ken-catalog-dragon-front-192.png">
 <link rel="preload" href="store-assets/ken-pixel.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/store-assets/dragon-lava-platform.webp" as="image" type="image/webp">
 <meta name="theme-color" content="#b3261e">
 <link rel="icon" href="/ken-catalog-dragon-front-192.png" type="image/png">
 <link rel="preconnect" href="https://gnophtajdfjnnuqgengd.supabase.co" crossorigin>
@@ -20,7 +21,7 @@ if(returnToStoreStart){
 </script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Ken Store — Streaming, juegos, recargas, cursos y libros digitales. Paga con QR, recibe por WhatsApp. Rápido, seguro y al instante.">
+<meta name="description" content="Ken Store — Streaming, juegos, recargas y servicios digitales. Envía tu pedido por WhatsApp y coordina el pago y la entrega.">
 <title>Ken Store — Streaming, juegos y recargas digitales</title>
 
 
@@ -871,11 +872,6 @@ body:has(#site-menu[open]){overflow:hidden}
  .hero .cta .btn{flex:1 1 0;min-height:40px}
 }
 #inicio,#catalogo,#preguntas{scroll-margin-top:72px}
-.pay-qr-action{margin:0 auto 12px;text-align:center}
-.pay-number{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:5px 0 12px}
-.pay-qr-action .btn{padding:6px 9px;font-size:.8rem}
-.pay-number .pay-copy{display:inline-grid;place-items:center;width:22px;height:22px;padding:0;--rw:1px;--so:2px}
-.pay-copy svg{width:13px;height:13px}
 .form-rule,.form-next,.field-error{margin:4px 0 0;font-size:.8rem;line-height:1.35}
 .form-rule,.form-next{color:var(--mu)}
 .form-rule[data-met=true]{color:#245b37}
@@ -883,20 +879,10 @@ body:has(#site-menu[open]){overflow:hidden}
 .md [aria-invalid=true]{border-color:var(--ac)}
 .form-response{margin:9px 0 2px;padding:8px 10px;border:1px solid var(--ac);border-radius:8px;background:#faede9;color:var(--ac2);font-size:.85rem;line-height:1.35}
 .md button[data-guided]:disabled{opacity:1;background:#ece7df;color:#655d55}
-.pay-confirm{margin-top:4px;color:#fff}
-.md.payment-modal{max-width:400px;padding:16px 14px 14px}
-.payment-modal h2{margin:0 34px 9px 0;font-size:1.15rem}
-.payment-modal .sum{margin-bottom:10px;padding:7px 9px;font-size:.86rem}
-.payment-modal .sum b:last-child{white-space:nowrap}
-.payment-layout{display:grid;grid-template-columns:clamp(96px,29vw,124px) minmax(0,1fr);align-items:start;gap:10px;margin-bottom:10px}
-.payment-modal .qr{margin:0}
-.payment-modal .qr img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:1px solid var(--stroke);border-radius:8px;padding:4px}
-.payment-modal .pay-qr-action{margin:5px 0 0}
-.payment-modal .pay-qr-action .btn{font-size:.72rem;padding:4px 6px}
-.payment-details{min-width:0;font-size:.82rem;line-height:1.35;overflow-wrap:anywhere}
-.payment-details .pay-instructions{margin-bottom:7px}
-.payment-details .pay-number{margin:5px 0 0;gap:5px}
-.payment-modal .pay-confirm{min-height:38px;margin:0}
+.checkout-order-summary{display:grid;gap:5px;margin:8px 0 12px;padding:9px 10px;border:1px solid var(--stroke);border-radius:9px;background:var(--surface)}
+.checkout-order-summary div{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;line-height:1.3}
+.checkout-order-summary span{color:var(--mu)}
+.checkout-order-summary strong{text-align:right;overflow-wrap:anywhere}
 .order-primary,.order-actions button{font-family:var(--px)!important;--rw:2px;--so:4px;min-height:42px}
 .order-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 3px 3px}
 .order-actions .order-primary{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:8px}
@@ -1026,7 +1012,7 @@ header button:not(.pri):not(.av):not(.site-menu-toggle),header .btn:not(.pri){ba
 .brand-wordmark .brand-accent{color:var(--ac)}
 .service-flight{max-width:1320px;margin:14px auto 0;padding:0 14px}
 .service-runway{container-type:inline-size;overflow:hidden;background:var(--surface);border:1px solid var(--stroke);border-radius:14px;box-shadow:var(--lift)}
-.service-train{display:flex;align-items:center;gap:7px;width:max-content;min-height:90px;padding:18px 10px 5px;animation:service-fly 20s linear infinite;animation-delay:-8s;will-change:transform;backface-visibility:hidden}
+.service-train{display:flex;align-items:center;gap:7px;width:max-content;min-height:90px;padding:18px 10px 5px;animation:service-fly 20s linear infinite;animation-delay:0s;animation-play-state:paused;will-change:transform;backface-visibility:hidden}
 .service-tile{display:grid;place-items:center;flex:none;width:54px;height:54px;background:var(--surface);color:var(--ln);border:1px solid var(--stroke);border-radius:14px;box-shadow:2px 3px 0 #1c1c1c12;font:800 13px/1 var(--tb);letter-spacing:-.04em}
 .service-tile{animation:service-sway 1.8s ease-in-out infinite alternate}
 .service-tile:nth-child(3n+2){animation-delay:-.6s}
@@ -1047,7 +1033,8 @@ header,header .av,.hero h1,.hero p,.hero .cta,.hero .dragon,.seals .seal,#grid .
 #ld #bi{width:calc(var(--load-progress) * 100%)}
 #ld #pc{font-variant-numeric:tabular-nums;font-weight:700}
 @keyframes service-fly{from{transform:translateX(-100%)}to{transform:translateX(100cqw)}}
-@media(max-width:740px){.service-train{animation-duration:12s;animation-delay:-4.8s}}
+@media(max-width:740px){.service-train{animation-duration:12s;animation-delay:0s}}
+.service-train.is-running{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){
  .service-runway{overflow-x:auto}
  .service-train{animation:none!important;transform:none!important}
@@ -1286,7 +1273,7 @@ body>.sec:has(.steps)>h2{margin-bottom:10px!important;padding-bottom:8px!importa
     <h1 data-ed="k5"><span class="hero-headline">Tu mundo <span data-ed="k7">digital</span></span><span class="hero-price-banner"><span class="hero-price-line">al mejor precio</span></span></h1>
     <p data-ed="k8">Streaming, juegos, IA y más. Recibe tu acceso por WhatsApp de forma rápida y segura.</p>
   </div>
-  <button class="dragon" id="hero-dragon" type="button" aria-label="Escuchar el rugido del dragón" title="Toca para escuchar mi rugido"><img class="dr" width="640" height="614" alt="" aria-hidden="true" src="store-assets/dragon-98bafdd8bcbbdcc8.webp" draggable="false"><span class="dragon-orbit" aria-hidden="true"></span><span class="dragon-pedestal" aria-hidden="true"></span></button>
+  <button class="dragon" id="hero-dragon" type="button" aria-label="Escuchar el rugido del dragón" title="Toca para escuchar mi rugido"><img class="dr" width="640" height="614" alt="" aria-hidden="true" src="store-assets/dragon-98bafdd8bcbbdcc8.webp" fetchpriority="high" decoding="async" draggable="false"><span class="dragon-orbit" aria-hidden="true"></span><span class="dragon-pedestal" aria-hidden="true"></span></button>
   <div class="cta"><a class="btn pri big" href="#catalogo" data-ed="k9">Ver catálogo <span class="catalog-cta-arrow" aria-hidden="true">→</span></a><a class="btn ok big gp" id="gp" target="_blank" rel="noopener" data-ed="k10">Grupo de WhatsApp</a></div>
 </section>
 
@@ -1307,7 +1294,7 @@ body>.sec:has(.steps)>h2{margin-bottom:10px!important;padding-bottom:8px!importa
     <div class="service-train" id="service-train">
       <span class="service-tile" title="Netflix"><img src="store-assets/service-ba3a027ab999dbc9.svg" alt="Netflix" width="29" height="29" decoding="async"></span>
       <span class="service-tile" title="Microsoft"><img src="store-assets/service-7383ee3f4999fe31.svg" alt="Microsoft" width="29" height="29" decoding="async"></span>
-      <span class="service-tile service-canva" title="Canva"><img src="store-assets/service-ede510e40cb6191b.png" alt="Canva" width="29" height="29" decoding="async"></span>
+      <span class="service-tile service-canva" title="Canva"><img src="store-assets/service-canva.webp" alt="Canva" width="29" height="29" decoding="async"></span>
       <span class="service-tile" title="CapCut"><img src="store-assets/service-2d0c245fa23619cd.svg" alt="CapCut" width="29" height="29" decoding="async"></span>
       <span class="service-tile" title="ChatGPT"><img src="store-assets/service-5a8dad2864cc1c81.svg" alt="ChatGPT" width="29" height="29" decoding="async"></span>
       <span class="service-tile" title="Claude"><img src="store-assets/service-8d4e347d58a52ba1.svg" alt="Claude" width="29" height="29" decoding="async"></span>
@@ -1338,7 +1325,7 @@ body>.sec:has(.steps)>h2{margin-bottom:10px!important;padding-bottom:8px!importa
   <div class="steps">
     <div class="step"><span class="n">1</span><b data-ed="k13">Elige</b><p data-ed="k14">Escoge tu producto del catálogo.</p></div>
     <div class="step"><span class="n">2</span><b data-ed="k15">Confirma</b><p data-ed="k16">Crear una cuenta es opcional; coordinamos tu pedido por WhatsApp.</p></div>
-    <div class="step"><span class="n">3</span><b data-ed="k17">Paga</b><p data-ed="k18">Escanea el QR o usa Yape / Plin y envía tu voucher por WhatsApp.</p></div>
+    <div class="step"><span class="n">3</span><b data-ed="k17">Coordina</b><p data-ed="k18">Envía el pedido y coordina el pago por WhatsApp.</p></div>
     <div class="step"><span class="n">4</span><b data-ed="k19">Recibe</b><p data-ed="k20">Te entregamos tu acceso por WhatsApp.</p></div>
   </div>
 </section>
@@ -1346,7 +1333,7 @@ body>.sec:has(.steps)>h2{margin-bottom:10px!important;padding-bottom:8px!importa
 <section class="sec faq" id="preguntas">
   <h2 data-ed="k25">Preguntas frecuentes</h2>
   <details><summary data-ed="k26">¿Cómo recibo mi producto?</summary><p data-ed="k27">Cuando verificamos tu pago, te enviamos tus accesos o tu recarga por WhatsApp al número que indicaste.</p></details>
-  <details><summary data-ed="k28">¿Qué métodos de pago aceptan?</summary><p data-ed="k29">Pagas escaneando el QR desde tu app bancaria o billetera, o con Yape / Plin al número que verás al comprar.</p></details>
+  <details><summary data-ed="k28">¿Qué métodos de pago aceptan?</summary><p data-ed="k29">Al tocar Continuar, WhatsApp abrirá tu pedido completo. Allí coordinamos el método de pago y la entrega.</p></details>
   <details><summary data-ed="k30">¿Qué hago si mi acceso falla?</summary><p data-ed="k31">Escríbenos por el botón de soporte en Mis Compras con tu N.º de orden y lo revisamos. Consulta también los Términos y garantía.</p></details>
   <details><summary data-ed="k32">¿Necesito una cuenta para comprar?</summary><p data-ed="k33">Sí, para guardar tu historial de compras y enviarte tus accesos de forma segura. Registrarte toma un minuto.</p></details>
 </section>
@@ -1355,8 +1342,8 @@ body>.sec:has(.steps)>h2{margin-bottom:10px!important;padding-bottom:8px!importa
   <div class="in">
     <div>
       <h2 data-ed="k6">Compra fácil,<br>entrega rápida</h2>
-      <p data-ed="k21">En Ken Store reunimos streaming, recargas, cursos y libros en un solo lugar. Pagas con QR, envías tu comprobante por WhatsApp y recibes tu acceso por WhatsApp.</p>
-      <div class="chips"><span data-ed="k22">Atención por WhatsApp</span><span data-ed="k23">Pago con QR / Yape</span><span data-ed="k24">Soporte con tu N.º de orden</span></div>
+      <p data-ed="k21">En Ken Store eliges tu producto, completas tus datos y envías el pedido detallado por WhatsApp. Allí coordinamos el pago y la entrega.</p>
+      <div class="chips"><span data-ed="k22">Atención por WhatsApp</span><span data-ed="k23">Pedido directo por WhatsApp</span><span data-ed="k24">Soporte con tu N.º de orden</span></div>
     </div>
     <div class="scene s2" aria-hidden="true">
       <img class="sp cl1" id="t-cl1" alt="" aria-hidden="true" style="left:6%;top:14px"><img class="sp cl2" id="t-cl2" alt="" aria-hidden="true" style="top:60px">
@@ -1644,7 +1631,7 @@ const API={
   async createOrder(d){
     return kenResult(storeClient.rpc('ken_submit_checkout',{
       hold_id:checkoutHold.id,order_ref:checkoutHold.orderRef,customer_name:d.name,
-      phone:d.wa,delivery_data:d.extra,delivery_label:d.extraLabel,allow_late:d.allowLate,
+      phone:d.wa||null,delivery_data:d.extra,delivery_label:d.extraLabel,allow_late:d.allowLate,
       guest_token:checkoutHold.guestToken||null
     }));
   },
@@ -1822,7 +1809,7 @@ function refreshAtPromotionBoundary(){
   const next=Math.min(...P.flatMap(p=>p.promotion?[Date.parse(p.promotion.start),Date.parse(p.promotion.end)]:[]).filter(time=>time>now));
   if(Number.isFinite(next))promotionTimer=setTimeout(()=>{grid();refreshAtPromotionBoundary()},Math.min(2147483647,next-now+50));
 }
-let checkoutProduct,checkoutHold,checkoutTimer,openingCheckout=false;
+let checkoutProduct,checkoutHold,checkoutTimer,openingCheckout=false,checkoutMode=null;
 function checkoutGuestToken(){
   try{
     let token=sessionStorage.getItem('ks_checkout_guest_token');
@@ -2286,12 +2273,15 @@ function updateCheckoutClock(){
   if(seconds){checkoutTimer=setTimeout(updateCheckoutClock,Math.min(1000,checkoutMillisLeft()+30));return}
   const payment=$('#checkout-payment'),next=$('.pay-confirm'),review=$('#late-checkout-confirm'),submit=$('#sb');
   if(payment)payment.hidden=true;
+  const expiredAction=$('#checkout-expired-action');
+  if(expiredAction)expiredAction.hidden=false;
   if(next)next.textContent='Ya pagué · Solicitar revisión';
   if(review)review.hidden=false;
   if(submit&&checkoutProduct.p>0&&!submit.disabled)submit.textContent='Registrar para revisión →';
 }
 function resumeCheckout(quote,product){
   const original=quote.product||product;
+  checkoutMode=null;
   checkoutHold={id:quote.id,orderRef:newOrderId(),guestToken:quote.guest_token||null,started:performance.now(),duration:quote.unavailable?0:Date.parse(quote.expires_at)-Date.parse(quote.server_time)};
   checkoutProduct={...original,p:Number(quote.price)};
   if(checkoutProduct.p===0||checkoutMillisLeft()===0)confirmM(product.id);
@@ -2336,50 +2326,9 @@ async function proceed(id,planId=null){
     toast(/KEN_RESERVATION_LIMIT/.test(error.message)?'Tienes 5 reservas vigentes. Finaliza una o espera a que venza.':/KEN_OUT_OF_STOCK|KEN_UNAVAILABLE/.test(error.message)?'Sin unidades disponibles en este momento.':'No se pudo reservar el producto. Intenta de nuevo.');
   }finally{openingCheckout=false}
 }
-async function savePaymentQr(event,link){
-  if(link.href.startsWith('data:')||!link.hasAttribute('download'))return;
-  event.preventDefault();
-  try{
-    const response=await fetch(link.href);
-    if(!response.ok)throw new Error('QR');
-    const image=await response.blob();
-    if(!image.type.startsWith('image/'))throw new Error('QR');
-    const url=URL.createObjectURL(image),download=document.createElement('a');
-    const format=image.type.split('/')[1].split('+')[0];
-    download.href=url;download.download='qr-ken-store.'+(format==='jpeg'?'jpg':format);
-    document.body.append(download);download.click();download.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }catch(e){
-    link.removeAttribute('download');
-    link.textContent='Abrir QR para guardar';
-    toast('Abre el QR y mantén pulsada la imagen para guardarla.');
-  }
-}
-async function copyPaymentNumber(){
-  const number=$('#pay-number').textContent.trim();
-  try{
-    await navigator.clipboard.writeText(number);
-  }catch(e){
-    const selection=window.getSelection(),range=document.createRange();
-    range.selectNodeContents($('#pay-number'));
-    selection.removeAllRanges();selection.addRange(range);
-    if(!document.execCommand('copy'))return toast('Número seleccionado. Usa Copiar.');
-    selection.removeAllRanges();
-  }
-  toast('Número copiado');
-}
-function payM(id){ // Paso 2: método de pago
-  const p=checkoutProduct;
-  modal(`<h2>Método de pago</h2><div class="sum"><b>${esc(p.n)}${p.planName?' · '+esc(p.planName):''}</b><b>${money(p.p)}</b></div>
-  <p class="mu" id="checkout-clock"></p><div class="payment-layout" id="checkout-payment"><div>
-  <div class="qr"><img src="${CFG.QR?esc(CFG.QR):qrPh}" alt="Código QR de pago"></div>
-  ${CFG.QR?`<div class="pay-qr-action"><a class="btn" href="${esc(CFG.QR)}" download="qr-ken-store" target="_blank" rel="noopener" onclick="savePaymentQr(event,this)">Guardar QR</a></div>`:''}
-  </div><div class="payment-details">
-  <p class="mu pay-instructions">Escanea el QR desde tu app bancaria o billetera.</p>
-  <p><b>Titular:</b> ${esc(CFG.TITULAR)}</p>${CFG.YAPE?.trim()?`<div class="pay-number"><span><b>Yape / Plin:</b> <span id="pay-number">${esc(CFG.YAPE)}</span></span><button class="pay-copy" type="button" aria-label="Copiar número" title="Copiar número" onclick="copyPaymentNumber()"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M4 13H3V3h10v1"/></svg></button></div>`:''}
-  </div></div>
-  <button class="pri w pay-confirm" onclick="this.disabled=true;playCoinSound();confirmM(${id})">Realicé mi pago →</button>`,'payment-modal');
-  updateCheckoutClock();
+function payM(id){ // Mostrar el detalle del pedido y continuar por WhatsApp
+  checkoutMode='whatsapp';
+  confirmM(id);
 }
 function orderField(product){
   switch(product.t){
@@ -2395,21 +2344,28 @@ function orderField(product){
       return product.x?.l?{...product.x,email:/^correo/i.test(product.x.l)}:null;
   }
 }
-function confirmM(id){ // Paso 3: formulario de confirmación
-  const p=checkoutProduct,free=p.p===0,field=orderField(p);
-  modal(`<h2>${free?'Reclama tu regalo':'Confirma tu pedido'}</h2><div class="sum"><span>${esc(p.n)}${p.planName?' · '+esc(p.planName):''}</span><b>${money(p.p)}</b></div>
+function confirmM(id){ // Detalle del pedido y datos del cliente
+  const p=checkoutProduct,free=p.p===0;
+  if(!free&&checkoutMode==null)checkoutMode='whatsapp';
+  const field=orderField(p),byWhatsApp=checkoutMode==='whatsapp';
+  const duration=accessDurationLabel(p.accessDuration)||'';
+  modal(`<h2>Detalle del pedido</h2>
+  <div class="checkout-order-summary">
+    <div><span>Producto</span><strong>${esc(p.n)}${p.planName?' · '+esc(p.planName):''}</strong></div>
+    <div><span>Categoría</span><strong>${esc(displayProductPlacement(p))}</strong></div>
+    ${duration?`<div><span>Duración</span><strong>${esc(duration)}</strong></div>`:''}
+    <div><span>Total</span><strong>${money(p.p)}</strong></div>
+  </div>
+  <p class="mu">Revisa el pedido y completa tus datos. Al continuar, se abrirá WhatsApp con el detalle completo; toca Enviar para que nos llegue.</p>
   ${p.t?`<p class="mu">Tipo de producto: ${esc(p.t)}</p>`:''}
-  <p class="mu">No necesitas crear una cuenta. Te contactaremos por WhatsApp para confirmar el pedido y recibir tu comprobante.</p>
   <label for="cn">Nombre</label><input id="cn" value="${esc(S.user?.name||'')}" autocomplete="name" maxlength="200" placeholder="Tu nombre">
-  <label for="cw">Tu número de WhatsApp</label><p class="form-rule" id="cw-rule">9 dígitos que empiecen con 9. Puedes incluir el +51.</p><input id="cw" type="tel" inputmode="tel" placeholder="Ej: 912 345 678" autocomplete="tel" aria-describedby="cw-rule">
   ${field?`<label for="cx">${esc(field.l)}</label>${field.help?`<p class="mu" id="cx-help">${esc(field.help)}</p>`:''}<input id="cx" type="${field.email?'email':'text'}" placeholder="${esc(field.ph||(field.email?'tucorreo@ejemplo.com':''))}"${field.email?' inputmode="email" autocomplete="email"':''}${field.help?' aria-describedby="cx-help"':''}>`:''}
   <p class="mu" id="checkout-clock"></p>
-  ${free?'':`<label id="late-checkout-confirm" hidden><input type="checkbox" id="late-checkout-paid"> Ya pagué y solicito revisión manual.</label>`}
-  ${free?'':'<p class="warn">Después de registrar tu pedido, abre WhatsApp y adjunta allí la captura del comprobante.</p>'}
-  <button class="pri w order-primary" id="sb" onclick="playPowerUpSound();send(${id})">${free?'Reclamar regalo':'Registrar pedido'} →</button>`);
+  ${free?'':`<label id="late-checkout-confirm" hidden><input type="checkbox" id="late-checkout-paid"> ${checkoutMode==='whatsapp'?'Ya coordiné el pago':'Ya pagué'} y solicito revisión manual.</label>`}
+  ${free?'':'<p class="mu">Al continuar, WhatsApp se abrirá con el detalle completo para coordinar tu pedido.</p>'}
+  <button class="pri w order-primary" id="sb" onclick="playPowerUpSound();send(${id})">${free?'Registrar pedido y abrir WhatsApp':'Continuar a WhatsApp'} →</button>`);
   guideForm('sb',[
     ['cn','nombre',value=>value.trim()?'':'Escribe tu nombre.'],
-    ['cw','número de WhatsApp',phoneError],
     ...(field?[['cx',field.l,field.email?emailError:value=>value.trim()?'':'Completa este dato.']]:[])
   ]);
   updateCheckoutClock();
@@ -2419,39 +2375,51 @@ function playSuccessSound(){play1UpSound()}
 async function send(id){
   const button=$('#sb');
   if(S.busy||!button.checkFields())return;
-  const p=checkoutProduct,field=orderField(p),w=normPhone(v('cw')),x=field?v('cx').trim():'';
+  const p=checkoutProduct,field=orderField(p),x=field?v('cx').trim():'';
   const allowLate=Boolean($('#late-checkout-paid')?.checked);
   if(checkoutMillisLeft()===0&&!allowLate){
     updateCheckoutClock();
-    return button.showFormError(p.p>0?'Si ya pagaste, marca la casilla para solicitar revisión.':'La reserva venció. Vuelve al catálogo e inténtalo de nuevo.');
+    toast(p.p>0?'Si ya pagaste o coordinaste el pago, marca la casilla para solicitar revisión.':'La reserva venció. Vuelve al catálogo e inténtalo de nuevo.');return;
   }
   S.busy=true;button.setSubmitting(true);
+  const waWindow=window.open('about:blank','_blank');
+  if(waWindow)waWindow.opener=null;
   let o;
-  try{o=await API.createOrder({pid:p.id,pn:p.n,cat:p.c,sub:p.s,price:p.p,extra:x,extraLabel:field?.l||'',wa:w,voucher:'',name:v('cn').trim(),email:S.user?.email||'',allowLate})}
+  try{o=await API.createOrder({pid:p.id,pn:p.n,cat:p.c,sub:p.s,price:p.p,extra:x,extraLabel:field?.l||'',wa:null,voucher:'',name:v('cn').trim(),email:S.user?.email||'',allowLate})}
   catch(e){
+    waWindow?.close();
     S.busy=false;button.setSubmitting(false);
     if(/KEN_RESERVATION_EXPIRED|KEN_OUT_OF_STOCK/.test(e.message)&&p.p>0){
       checkoutHold.duration=0;
       updateCheckoutClock();
-      return button.showFormError('La reserva ya no está disponible. Si pagaste, marca la casilla para solicitar revisión.');
+      toast('La reserva venció. Si ya pagaste o coordinaste el pago, marca la casilla para solicitar revisión.');return;
     }
-    if(/KEN_GIFT_ALREADY_CLAIMED/.test(e.message))return button.showFormError('Este número de WhatsApp ya reclamó este regalo.');
-    return button.showFormError('No se pudo registrar el pedido. Si ya pagaste, conserva tu comprobante y contacta a soporte.');
+    if(/KEN_GIFT_ALREADY_CLAIMED/.test(e.message)){toast('Este regalo ya fue reclamado.');return;}
+    toast('No se pudo registrar el pedido. Intenta de nuevo.');return;
   }
-  S.busy=false;try{sessionStorage.removeItem('ks_checkout_guest_token')}catch(e){}doneM(o);refreshAvailableStock();
+  S.busy=false;try{sessionStorage.removeItem('ks_checkout_guest_token')}catch(e){}
+  refreshAvailableStock();
+  if(waWindow){waWindow.location.replace(waLink(o,checkoutMode,checkoutProduct));closeM();toast('WhatsApp se abrió con tu pedido. Toca Enviar para completarlo.');}
+  else doneM(o,checkoutMode);
 }
-function waLink(o){ // Mensaje con el pedido detallado hacia el WhatsApp del administrador
-  const t=`🛒 *NUEVO PEDIDO – Ken Store*\nN.º de orden: ${o.id}\nCliente: ${o.name}${o.email?'\nCorreo: '+o.email:''}\nWhatsApp: ${o.wa}\nProducto: ${o.pn}${o.plan_name?'\nPlan: '+o.plan_name:''}\nCategoría: ${o.cat}${o.sub?' / '+o.sub:''}\nMonto: ${money(o.price)}\n${o.extra?(o.extraLabel||o.extra_label||'Dato de entrega')+': '+o.extra+'\n':''}Fecha: ${fdate(o.date)}\nEstado: Pendiente de verificación${o.late_checkout?' (reserva vencida, revisión manual)':''}\n${o.price>0?'📎 Adjunto la captura de mi comprobante en este chat.':'Regalo de bienvenida (sin pago)'}`;
+function waLink(o,mode='qr',product=null){ // Pedido detallado para el WhatsApp del administrador
+  const item=product||prod(o.pid)||prod(o.product_id)||{};
+  const duration=accessDurationLabel(item.accessDuration);
+  const benefits=Array.isArray(item.pills)?item.pills.map(value=>String(value||'').trim()).filter(Boolean).join(', '):'';
+  const paymentNote=mode==='whatsapp'?'Quiero coordinar el pago y la entrega por WhatsApp.':'Pagué con QR/Yape/Plin y adjunto la captura del comprobante en este chat.';
+  const status=mode==='whatsapp'?'Pendiente de coordinar el pago':'Pendiente de verificar el pago';
+  const t=`🛒 *NUEVO PEDIDO – Ken Store*\nN.º de orden: ${o.id}\nCliente: ${o.name}${o.email?'\nCorreo: '+o.email:''}${o.wa?'\nWhatsApp: '+o.wa:''}\nContacto: responde a este chat de WhatsApp.\nProducto: ${o.pn}${o.plan_name?'\nPlan: '+o.plan_name:''}\nCategoría: ${o.cat}${o.sub?' / '+o.sub:''}${duration?'\nDuración: '+duration:''}${item.t?'\nTipo: '+item.t:''}${benefits?'\nIncluye: '+benefits:''}\nMonto: ${money(o.price)}\n${o.extra?(o.extraLabel||o.extra_label||'Dato de entrega')+': '+o.extra+'\n':''}Fecha: ${fdate(o.date)}\nEstado: ${o.price>0?status:'Regalo de bienvenida (sin pago)'}${o.late_checkout?' (reserva vencida, revisión manual)':''}\n${o.price>0?paymentNote:'Regalo de bienvenida (sin pago)'}`;
   return 'https://wa.me/'+String(CFG.WA).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
 }
-function doneM(o){ // Paso 4: notificación final
+function doneM(o,mode=checkoutMode){ // Confirmación y envío a WhatsApp
   playSuccessSound();
+  const byWhatsApp=mode==='whatsapp';
   modal(`<div class="big-ok"><h2 class="order-stamp">¡Pedido registrado!</h2><p class="mu">N.º de orden</p><div class="oid">${esc(o.id)}</div>
-  <p>${o.late_checkout?'Pedido enviado a revisión manual. Adjunta tu comprobante en WhatsApp.':o.price>0?'Estado: pendiente de verificación.':'Te contactaremos por WhatsApp para la entrega.'}</p>
+  <p>${o.late_checkout?'Pedido enviado a revisión manual. Continúa por WhatsApp.':o.price>0?byWhatsApp?'Continúa en WhatsApp para coordinar el pago.':'Pedido pendiente de verificación. Envía tu captura por WhatsApp.':'Te contactaremos por WhatsApp para la entrega.'}</p>
   ${!S.user?'<p class="mu">Guarda tu número de orden para identificar la compra. No necesitas una cuenta.</p>':''}
-  ${o.price>0?`<p class="warn" style="margin-top:12px">📎 <b>Importante:</b> al abrir WhatsApp, adjunta la captura de tu voucher en el chat para que podamos verificar tu pago.</p>`:''}
+  ${o.price>0&&!byWhatsApp?`<p class="warn" style="margin-top:12px">Adjunta la captura del comprobante en el chat de WhatsApp antes de enviarlo.</p>`:''}
   <div class="order-actions">
-    <a class="btn pri order-primary" target="_blank" rel="noopener" href="${waLink(o)}"><img src="${spr('phone')}" alt="" aria-hidden="true">${o.price>0?'Adjuntar comprobante en WhatsApp':'Notificar por WhatsApp'} →</a>
+    <a class="btn pri order-primary" target="_blank" rel="noopener" href="${waLink(o,mode)}"><img src="${spr('phone')}" alt="" aria-hidden="true">${o.price>0?byWhatsApp?'Coordinar pago por WhatsApp':'Enviar pedido y comprobante por WhatsApp':'Notificar por WhatsApp'} →</a>
     ${S.user?'<button type="button" onclick="playPauseSound();mineM()">Ver mis compras</button>':'<button type="button" onclick="playPauseSound();closeM()">Volver al catálogo</button>'}
     <button type="button" onclick="playPauseSound();closeM()">Cerrar</button>
   </div></div>`);
@@ -2810,7 +2778,8 @@ if(storeClient){P.splice(0,P.length);showCatalogLoading()}else showCatalogUnavai
 const serviceDragon=$('#ldd').cloneNode(true);
 serviceDragon.removeAttribute('id');
 serviceDragon.classList.add('service-dragon');
-$('#service-train').append(serviceDragon);
+const serviceTrain=$('#service-train');
+serviceTrain.append(serviceDragon);
 const serviceRunway=$('.service-runway');
 new IntersectionObserver(([entry])=>{
   serviceRunway.classList.toggle('is-in-view',entry.isIntersecting&&entry.intersectionRatio>=0.5);
@@ -2883,6 +2852,7 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
         loader.classList.add('is-leaving');
         setTimeout(()=>{
           loader.remove();
+          serviceTrain.classList.add('is-running');
           Promise.all([storeSession,publishedCatalog]).catch(()=>{});
         },220);
       },120);
@@ -3005,7 +2975,7 @@ body>.store-shell-header{isolation:isolate;position:sticky;top:0;min-height:56px
 #inicio .dragon .dr{position:relative;z-index:2;height:clamp(215px,27vw,310px);max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 7px 5px #50000d24);transform-origin:50% 85%}
 #inicio .dragon-orbit{position:absolute;z-index:0;bottom:24px;left:50%;width:clamp(220px,28vw,330px);aspect-ratio:1;border:1px solid transparent;border-radius:50%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 72%,#ff001515,transparent 65%)}
 #inicio .dragon-orbit::before{content:"";position:absolute;top:16%;left:11%;width:6px;height:6px;background:#df0018;box-shadow:-54px 28px #cc0a16,17px 142px #e6091d,199px 34px #c20a18,173px 122px #d40819}
-#inicio .dragon-pedestal{position:absolute;z-index:1;bottom:0;left:50%;width:clamp(250px,36vw,390px);aspect-ratio:1774/887;height:auto;transform:translateX(-50%);background:url("store-assets/dragon-lava-platform.png") center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px #1d0c0d66)}
+#inicio .dragon-pedestal{position:absolute;z-index:1;bottom:0;left:50%;width:clamp(250px,36vw,390px);aspect-ratio:2/1;height:auto;transform:translateX(-50%);background:url("store-assets/dragon-lava-platform.webp") center/100% 100% no-repeat;filter:drop-shadow(0 8px 10px #1d0c0d66)}
 #inicio .dragon-pedestal{bottom:0;width:clamp(210px,58vw,280px);height:auto}
 #inicio .cta{display:flex;flex-wrap:nowrap;gap:12px;padding:0;margin:22px 0 0;align-self:start}
 #inicio .cta .btn{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:44px;padding:10px 13px;gap:7px;font-family:"Trebuchet MS",system-ui,sans-serif!important;font-size:.85rem;line-height:1.15;text-align:center;border-radius:12px;animation:none}
