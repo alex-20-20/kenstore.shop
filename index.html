@@ -883,6 +883,7 @@ body:has(#site-menu[open]){overflow:hidden}
 .checkout-order-summary div{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;line-height:1.3}
 .checkout-order-summary span{color:var(--mu)}
 .checkout-order-summary strong{text-align:right;overflow-wrap:anywhere}
+.checkout-order-summary .discount-row strong{color:#147447}.checkout-coupon-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end;margin:8px 0 2px}.checkout-coupon-row button{min-height:42px;padding:8px 12px;white-space:nowrap}
 .order-primary,.order-actions button{font-family:var(--px)!important;--rw:2px;--so:4px;min-height:42px}
 .order-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 3px 3px}
 .order-actions .order-primary{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:8px}
@@ -1717,6 +1718,12 @@ const API={
       guest_token:checkoutHold.guestToken||null
     }));
   },
+  applyCoupon(code){
+    if(!checkoutHold?.id)throw new Error('KEN_RESERVATION_MISSING');
+    return kenResult(storeClient.rpc('ken_apply_checkout_coupon',{
+      p_hold_id:checkoutHold.id,p_guest_token:checkoutHold.guestToken||null,p_code:code
+    }));
+  },
   async createClaim(d){
     const c={...d,id:'LR-'+newOrderId().slice(4),date:new Date().toISOString()};
     await kenResult(storeClient.from('claims').insert(c));
@@ -1891,7 +1898,7 @@ function refreshAtPromotionBoundary(){
   const next=Math.min(...P.flatMap(p=>p.promotion?[Date.parse(p.promotion.start),Date.parse(p.promotion.end)]:[]).filter(time=>time>now));
   if(Number.isFinite(next))promotionTimer=setTimeout(()=>{grid();refreshAtPromotionBoundary()},Math.min(2147483647,next-now+50));
 }
-let checkoutProduct,checkoutHold,checkoutTimer,openingCheckout=false,checkoutMode=null;
+let checkoutProduct,checkoutHold,checkoutTimer,openingCheckout=false,checkoutMode=null,checkoutCoupon=null,couponApplying=false;
 function checkoutGuestToken(){
   try{
     let token=sessionStorage.getItem('ks_checkout_guest_token');
@@ -2479,6 +2486,7 @@ function resumeCheckout(quote,product){
   checkoutMode=null;
   checkoutHold={id:quote.id,orderRef:newOrderId(),guestToken:quote.guest_token||null,started:performance.now(),duration:quote.unavailable?0:Date.parse(quote.expires_at)-Date.parse(quote.server_time)};
   checkoutProduct={...original,p:Number(quote.price)};
+  checkoutCoupon=quote.coupon_code?{code:quote.coupon_code,discount:Number(quote.coupon_discount||0),base:Number(quote.coupon_base_price||quote.price),type:quote.coupon_type,value:Number(quote.coupon_value||0)}:null;
   if(checkoutProduct.p===0||checkoutMillisLeft()===0)confirmM(product.id);
   else payM(product.id);
 }
@@ -2581,6 +2589,35 @@ function orderField(product){
       return product.x?.l?{...product.x,email:/^correo/i.test(product.x.l)}:null;
   }
 }
+function renderCheckoutPrice(){
+  const box=$('#checkout-price-lines');
+  if(!box||!checkoutProduct)return;
+  if(checkoutCoupon){
+    box.innerHTML=`<div><span>Precio original</span><strong>${money(checkoutCoupon.base)}</strong></div>
+      <div class="discount-row"><span>Código ${esc(checkoutCoupon.code)}</span><strong>− ${money(checkoutCoupon.discount)}</strong></div>
+      <div><span>Total con descuento</span><strong>${money(checkoutProduct.p)}</strong></div>`;
+  }else box.innerHTML=`<div><span>Total</span><strong>${money(checkoutProduct.p)}</strong></div>`;
+}
+async function applyCheckoutCoupon(){
+  if(couponApplying||!checkoutProduct)return;
+  const input=$('#checkout-coupon'),button=$('#checkout-coupon-apply'),status=$('#checkout-coupon-status');
+  if(!input||!button||!status)return;
+  const remove=Boolean(checkoutCoupon),code=remove?'':input.value.trim().toUpperCase();
+  if(!remove&&!code){status.textContent='Escribe un código de descuento.';return}
+  couponApplying=true;button.disabled=true;status.textContent=remove?'Quitando código…':'Validando código…';
+  try{
+    const result=await API.applyCoupon(code);
+    checkoutProduct.p=Number(result.final_price);
+    checkoutCoupon=result.code?{code:result.code,discount:Number(result.discount),base:Number(result.base_price),type:result.discount_type,value:Number(result.discount_value)}:null;
+    input.value=checkoutCoupon?.code||'';
+    button.textContent=checkoutCoupon?'Quitar':'Aplicar';
+    status.textContent=checkoutCoupon?`Código aplicado: ahorras ${money(checkoutCoupon.discount)}.`:'Código retirado.';
+    renderCheckoutPrice();
+  }catch(error){
+    const message=String(error?.message||'');
+    status.textContent=/KEN_COUPON_INVALID/.test(message)?'Ese código no es válido o ya venció.':/KEN_COUPON_NOT_APPLICABLE/.test(message)?'Este producto no admite descuentos.':/KEN_RESERVATION_EXPIRED/.test(message)?'La reserva venció. Vuelve a elegir el producto.':'No se pudo validar el código. Intenta otra vez.';
+  }finally{couponApplying=false;if(button.isConnected)button.disabled=false}
+}
 function confirmM(id){ // Detalle del pedido y datos del cliente
   const p=checkoutProduct,free=p.p===0;
   if(!free&&checkoutMode==null)checkoutMode='whatsapp';
@@ -2591,11 +2628,12 @@ function confirmM(id){ // Detalle del pedido y datos del cliente
     <div><span>Producto</span><strong>${esc(p.n)}${p.planName?' · '+esc(p.planName):''}</strong></div>
     <div><span>Categoría</span><strong>${esc(displayProductPlacement(p))}</strong></div>
     ${duration?`<div><span>Duración</span><strong>${esc(duration)}</strong></div>`:''}
-    <div><span>Total</span><strong>${money(p.p)}</strong></div>
+    <div id="checkout-price-lines"><div><span>Total</span><strong>${money(p.p)}</strong></div></div>
   </div>
   <p class="mu">Revisa el pedido y completa tus datos. Al continuar, se abrirá WhatsApp con el detalle completo; toca Enviar para que nos llegue.</p>
   ${p.t?`<p class="mu">Tipo de producto: ${esc(p.t)}</p>`:''}
   <label for="cn">Nombre</label><input id="cn" value="${esc(S.user?.name||'')}" autocomplete="name" maxlength="200" placeholder="Tu nombre">
+  ${free?'':`<div class="checkout-coupon-row"><label for="checkout-coupon">Código de descuento<input id="checkout-coupon" maxlength="32" autocomplete="off" autocapitalize="characters" placeholder="Ej. KEN10" value="${esc(checkoutCoupon?.code||'')}"></label><button type="button" id="checkout-coupon-apply" onclick="applyCheckoutCoupon()">${checkoutCoupon?'Quitar':'Aplicar'}</button></div><p class="mu" id="checkout-coupon-status" aria-live="polite">${checkoutCoupon?`Código aplicado: ahorras ${money(checkoutCoupon.discount)}.`:''}</p>`}
   ${field?`<label for="cx">${esc(field.l)}</label>${field.help?`<p class="mu" id="cx-help">${esc(field.help)}</p>`:''}<input id="cx" type="${field.email?'email':'text'}" placeholder="${esc(field.ph||(field.email?'tucorreo@ejemplo.com':''))}"${field.email?' inputmode="email" autocomplete="email"':''}${field.help?' aria-describedby="cx-help"':''}>`:''}
   <p class="mu" id="checkout-clock"></p>
   ${free?'':`<label id="late-checkout-confirm" hidden><input type="checkbox" id="late-checkout-paid"> ${checkoutMode==='whatsapp'?'Ya coordiné el pago':'Ya pagué'} y solicito revisión manual.</label>`}
@@ -2657,7 +2695,12 @@ function waLink(o,mode='qr',product=null){ // Pedido detallado para el WhatsApp 
     `• *Cliente:* ${o.name||'Cliente'}${o.email?' ('+o.email+')':''}`,
     `• *Producto:* ${productName}${productMeta?' ('+productMeta+')':''}`,
     ...(duration&&!normalizeDetailValue(productName).includes(normalizeDetailValue(duration))?[`• *Duración:* ${duration}`]:[]),
-    `• *Monto:* ${money(o.price)}`,
+    ...(Number(o.discount_amount)>0?[
+      `• *Precio original:* ${money(o.original_price)}`,
+      `• *Descuento aplicado:* − ${money(o.discount_amount)}`,
+      `• *Código usado:* ${o.coupon_code||'—'}`,
+      `• *Total con descuento:* ${money(o.price)}`
+    ]:[`• *Monto:* ${money(o.price)}`]),
     `• *Fecha:* ${fdate(o.date)}`,
     `• *Estado:* ${status}`,
     ...(o.extra?[`• *${o.extraLabel||o.extra_label||'Dato para entregar'}:* ${o.extra}`]:[]),

@@ -2264,6 +2264,7 @@ function admPromotions(id){
   const state=promo?promotionStatus(promo,Date.now()):'';
   const keepSchedule=state==='Activo'||state==='Programado';
   modal(`<h2>Descuentos programados</h2><p class="mu">Hora de Perú. Al finalizar el descuento, vuelve el precio habitual.</p>
+    <button type="button" onclick="admCoupons()">Códigos de descuento</button>
     <details class="promotion-picker">
       <summary id="promotion-product">${selected?esc(selected.n)+' · '+money(selected.p):'Elige un producto'}</summary>
       <label>Buscar producto<input type="search" id="promotion-query" placeholder="Escribe un nombre"></label>
@@ -2296,6 +2297,67 @@ function admPromotions(id){
   const form=$('#promotion-form');
   if(form)promotionStartMode(form);
   renderPromotionLists($('#promotion-lists'));
+}
+async function admCoupons(editCode=''){
+  ADM.tab='promotions';
+  let editing=null;
+  try{
+    if(editCode)editing=await kenResult(adminClient.from('ken_coupons').select('*').eq('code',editCode).single());
+    const rows=await kenResult(adminClient.from('ken_coupons').select('*').order('created_at',{ascending:false}).limit(100));
+    const now=Date.now();
+    const status=c=>!c.active?'Desactivado':Date.parse(c.ends_at)<=now?'Vencido':Date.parse(c.starts_at)>now?'Programado':'Activo';
+    const label=c=>c.discount_type==='percent'?`${Number(c.discount_value)}%`:`${money(Number(c.discount_value))}`;
+    modal(`<h2>${editing?'Editar':'Crear'} código de descuento</h2>
+      <p class="mu">Define el código, el monto y el periodo de validez. Los códigos se aplican al precio del producto antes de confirmar.</p>
+      <form id="coupon-admin-form" onsubmit="saveCouponAdmin(event,this)">
+        <label>Código<input name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,31}" autocapitalize="characters" autocomplete="off" value="${esc(editing?.code||'')}" ${editing?'readonly':''} placeholder="Ej. KEN10"></label>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label>Tipo de descuento<select name="type"><option value="percent" ${editing?.discount_type!=='fixed'?'selected':''}>Porcentaje (%)</option><option value="fixed" ${editing?.discount_type==='fixed'?'selected':''}>Monto fijo (S/)</option></select></label>
+        <label>Descuento<input name="value" type="number" min="0.01" step="0.01" max="99.99" required value="${editing?Number(editing.discount_value):''}" placeholder="10"></label></div>
+        <label>Válido desde (hora de Perú)<input name="start" type="datetime-local" required value="${editing?promotionLocal(editing.starts_at):promotionLocal(new Date().toISOString())}"></label>
+        <label>Válido hasta (hora de Perú)<input name="end" type="datetime-local" required value="${editing?promotionLocal(editing.ends_at):promotionLocal(new Date(Date.now()+86400000).toISOString())}"></label>
+        <div class="bar2"><button class="pri">${editing?'Guardar cambios':'Crear código'}</button><button type="button" onclick="admCoupons()">Cancelar</button></div>
+      </form>
+      <h3>Códigos existentes</h3>
+      <div id="coupon-admin-list">${rows.length?rows.map(c=>`<article class="order-admin"><div class="admin-heading"><h3>${esc(c.code)}</h3><strong>${status(c)}</strong></div>
+        <p>${esc(label(c))} · ${c.discount_type==='percent'?'de descuento':'de descuento fijo'}</p>
+        <p class="mu">${esc(promoDate.format(Date.parse(c.starts_at)))} → ${esc(promoDate.format(Date.parse(c.ends_at)))}</p>
+        <button type="button" onclick="admCoupons('${esc(c.code)}')">Editar</button>
+        ${c.active?`<button type="button" onclick="disableCouponAdmin('${esc(c.code)}')">Desactivar</button>`:''}</article>`).join(''):'<p class="mu">Todavía no hay códigos.</p>'}</div>`);
+    const form=$('#coupon-admin-form');
+    form.elements.type.addEventListener('change',()=>{
+      const value=form.elements.value;
+      if(form.elements.type.value==='percent'){value.max='99.99';value.step='.01'}
+      else{value.removeAttribute('max');value.step='.01'}
+    });
+    form.elements.type.dispatchEvent(new Event('change'));
+    form.dataset.editing=editing?.code||'';
+  }catch(error){
+    console.error('No se pudieron cargar los códigos:',error);
+    toast('No se pudieron cargar los códigos. Revisa la conexión y la migración de Supabase.');
+  }
+}
+async function saveCouponAdmin(event,form){
+  event.preventDefault();
+  const code=form.elements.code.value.trim().toUpperCase();
+  const type=form.elements.type.value,value=form.elements.value.valueAsNumber;
+  const start=Date.parse(form.elements.start.value+'-05:00'),end=Date.parse(form.elements.end.value+'-05:00');
+  if(!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(code))return toast('Usa 3 a 32 letras, números, guion o guion bajo.');
+  if(!(value>0)||type==='percent'&&value>=100)return toast('El descuento debe ser mayor a 0 y menor a 100%.');
+  if(!(end>start))return toast('La fecha final debe ser posterior al inicio.');
+  try{
+    await kenResult(adminClient.from('ken_coupons').upsert({code,discount_type:type,discount_value:value,
+      starts_at:new Date(start).toISOString(),ends_at:new Date(end).toISOString(),active:true},{onConflict:'code'}));
+    toast('Código guardado');await admCoupons();
+  }catch(error){
+    console.error('No se pudo guardar el código:',error);
+    toast(/42501|permission|policy|relation.*does not exist|schema cache/i.test(String(error?.message||''))
+      ?'No se pudo guardar. Confirma que la migración de cupones está aplicada y que tu sesión es administradora.'
+      :'No se pudo guardar el código. Revisa si ya existe o intenta de nuevo.');
+  }
+}
+async function disableCouponAdmin(code){
+  try{await kenResult(adminClient.from('ken_coupons').update({active:false}).eq('code',code));toast('Código desactivado');await admCoupons()}
+  catch(error){console.error('No se pudo desactivar el código:',error);toast('No se pudo desactivar el código.')}
 }
 function savePromotion(event,form){
   event.preventDefault();
@@ -2370,7 +2432,7 @@ function _renderOrders(orders,holds){
       return `<form class="order-admin" data-order="${esc(o.id)}" data-saved-state="${state}" data-order-search="${esc([o.id,o.name,o.pn,o.plan_name,o.email,o.wa,o.extra,phone].join(' '))}" onsubmit="admOrderSave(event,this)">
         <div class="order-head">
           <div><small>${esc(o.id)}</small><h3>${esc(o.pn)}${o.plan_name?' · '+esc(o.plan_name):''}</h3><p class="order-date">${esc(new Date(o.date).toLocaleString('es-PE',{dateStyle:'medium',timeStyle:'short'}))}</p></div>
-          <div class="order-total"><strong>${money(o.price)}</strong><span class="order-status ${state}">${orderStates[state]}</span></div>
+          <div class="order-total"><strong>${money(o.price)}</strong>${Number(o.discount_amount)>0?`<small>Antes ${money(o.original_price)}</small>`:''}<span class="order-status ${state}">${orderStates[state]}</span></div>
         </div>
         <div class="order-contact"><strong>${esc(o.name)}</strong>${phone.length>=8&&phone.length<=15?`<a href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer">WhatsApp · ${esc(o.wa)}</a>`:`<span>${esc(o.wa||'El cliente continúa por WhatsApp')}</span>`}</div>
         ${o.activated_at?`<p class="mu">Activado el ${limaDate.format(new Date(o.activated_at))}${o.expires_at?` · Vence el ${limaDate.format(new Date(o.expires_at))}`:''}</p>`:''}
@@ -2378,6 +2440,7 @@ function _renderOrders(orders,holds){
         ${state==='pendiente'&&holds&&Object.hasOwn(holds,o.id)?`<p class="mu">${Date.parse(holds[o.id])>Date.now()?'Reserva hasta '+esc(new Date(holds[o.id]).toLocaleString('es-PE',{timeZone:'America/Lima'})):'Sin reserva · Revisión manual'}</p><button type="button" onclick="extendPendingHold(this)">Extender reserva 2 h</button>`:''}
         ${o.late_checkout?'<p class="warn">Reserva vencida. Verifica el comprobante y la disponibilidad antes de aceptar.</p>':''}
         ${o.price>0?`<p class="mu">Comprobante por WhatsApp${o.voucher?' · '+esc(o.voucher):''}</p>`:''}
+        ${Number(o.discount_amount)>0?`<p class="mu">Cupón ${esc(o.coupon_code||'')} · Descuento ${money(o.discount_amount)}</p>`:''}
         <div class="order-edit">
           <label>Estado<select name="status" onchange="this.form.querySelector('.order-reason').hidden=this.value!=='rechazado'">${Object.entries(orderStates).map(([key,label])=>`<option value="${key}"${key===state?' selected':''}>${label}</option>`).join('')}</select></label>
           <label class="order-reason"${state==='rechazado'?'':' hidden'}>Motivo de rechazo (opcional)<input name="reason" maxlength="180" value="${esc(o.reason||'')}"></label>
