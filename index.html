@@ -2600,7 +2600,7 @@ function confirmM(id){ // Detalle del pedido y datos del cliente
   <p class="mu" id="checkout-clock"></p>
   ${free?'':`<label id="late-checkout-confirm" hidden><input type="checkbox" id="late-checkout-paid"> ${checkoutMode==='whatsapp'?'Ya coordiné el pago':'Ya pagué'} y solicito revisión manual.</label>`}
   ${free?'':'<p class="mu">Al continuar, WhatsApp se abrirá con el detalle completo para coordinar tu pedido.</p>'}
-  <button class="pri w order-primary" id="sb" onclick="playPowerUpSound();send(${id})">${free?'Registrar pedido y abrir WhatsApp':'Continuar a WhatsApp'} →</button>`);
+  <button class="pri w order-primary" id="sb" onclick="playPowerUpSound();send(${id})">${free?'Registrar pedido y abrir WhatsApp':'Continuar'}${free?' →':''}</button>`);
   guideForm('sb',[
     ['cn','nombre',value=>value.trim()?'':'Escribe tu nombre.'],
     ...(field?[['cx',field.l,field.email?emailError:value=>value.trim()?'':'Completa este dato.']]:[])
