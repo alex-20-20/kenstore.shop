@@ -2307,10 +2307,10 @@ document.addEventListener('pointerdown',()=>{_mctx()},{once:true,passive:true});
   let userMuted=false;
   const unlockEvents=['pointerdown','click','touchstart','keydown'];
   const updateBtn=()=>{
-    const playing=!audio.paused&&!audio.muted;
-    btn.classList.toggle('is-muted',!playing);
-    btn.setAttribute('aria-pressed',playing?'true':'false');
-    btn.setAttribute('aria-label',playing?'Silenciar música navideña':'Reproducir música navideña');
+    const enabled=!userMuted;
+    btn.classList.toggle('is-muted',!enabled);
+    btn.setAttribute('aria-pressed',enabled?'true':'false');
+    btn.setAttribute('aria-label',enabled?'Silenciar música navideña':'Reproducir música navideña');
   };
   const detachUnlock=()=>{
     unlockEvents.forEach(ev=>document.removeEventListener(ev,onUnlock,true));
