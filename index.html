@@ -3520,13 +3520,13 @@ body>.store-shell-header{isolation:isolate;position:sticky;top:0;min-height:56px
 /* Mantiene una composición móvil estable y baja un poco más el texto del inicio. */
 @media(max-width:820px) and (orientation:portrait){
  .store-intro{--intro-gap:10px;min-height:0;height:auto;gap:0;padding-bottom:0}
- .store-front-stage{flex:none;height:clamp(620px,176vw,1000px);min-height:0;max-height:none;padding:0 clamp(8px,3vw,18px) 10px}
+ .store-front-stage{flex:none;height:clamp(590px,calc(100svh - 118px),820px);min-height:0;max-height:none;padding:0 clamp(8px,3vw,18px) 10px}
  .store-front-stage #inicio.hero{flex:1 1 auto;min-height:0;grid-template-areas:"copy" "dragon" "actions";grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:clamp(5px,1.2vw,10px);padding:clamp(12px,3vw,20px) 3px 0}
  #inicio .hero-copy{align-self:end;justify-self:center;width:100%;text-align:center;transform:translateY(clamp(64px,12vw,80px))}
  #inicio h1{font-size:clamp(1.35rem,6.8vw,2rem);text-align:center}
  #inicio p{max-width:38ch;margin-top:clamp(5px,1.2vw,9px);font-size:clamp(.77rem,3.3vw,.94rem);text-wrap:balance}
  #inicio button.dragon{min-height:0}
- #inicio button.dragon .seasonal-dragon-art{height:clamp(300px,82vw,420px);max-height:100%;max-width:100%;transform:translateY(26px)}
+ #inicio button.dragon .seasonal-dragon-art{height:clamp(270px,72vw,380px);max-height:100%;max-width:100%;transform:translateY(20px)}
  .store-front-stage .catalog-stats{margin-top:14px;gap:clamp(4px,1.5vw,8px)}
  .store-front-stage .catalog-stats>div{min-height:clamp(58px,12vw,68px)}
  .store-front-stage .catalog-stats+.seals{margin:14px 3px 0;min-height:clamp(42px,9vw,50px)}
