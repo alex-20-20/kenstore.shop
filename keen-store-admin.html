@@ -10,7 +10,7 @@
 <title>Administración · Ken Store</title>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="kenstore-data.js?v=catalog-fix-20261128"></script>
+<script src="kenstore-data.js?v=catalog-groups-1"></script>
 <script>
 const adminClient=kenClient(true);
 </script>
@@ -96,9 +96,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 .brand{font-family:var(--brand-font)}
 .admin-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .admin-heading h2{margin:0}
-.admin-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;padding:12px;margin-bottom:12px;background:var(--canvas);border:1px solid var(--stroke);border-radius:12px}
-.admin-filters label{margin:0}
-.admin-count{font-size:.84rem;margin-bottom:8px}
 .product-editor{display:grid;gap:14px}
 .product-editor fieldset{min-width:0;padding:10px 14px 14px;border:1px solid var(--stroke);border-radius:12px}
 .product-editor legend{padding:0 6px;font-weight:700;color:var(--ac)}
@@ -109,8 +106,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 #adm-orders .order-admin h3{margin-bottom:5px}
 .adm .ar .ab button{white-space:normal}
 @media(max-width:620px){
- .admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
- .admin-filters label:first-child{grid-column:1/-1}
  .product-editor fieldset{padding-inline:10px}
 }
 #adm-orders .orders-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
@@ -160,8 +155,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 @media (min-width:760px) and (max-width:1023px){
   .lay{grid-template-columns:178px minmax(0,1fr)}
   .nv button{white-space:normal}
-  .admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .admin-filters label:first-child{grid-column:1/-1}
 }
 @media(max-width:759px){
   header{padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
@@ -239,13 +232,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 #promotion-lists summary{cursor:pointer;color:var(--ac);font-weight:700}
 .plan-editor-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:7px;align-items:end;padding:10px;margin:8px 0;border:1px solid var(--stroke);border-radius:10px}
 .plan-editor-row label{margin:0}.plan-editor-row input,.plan-editor-row select{margin-bottom:0}.plan-editor-row small{display:block}
-.product-price-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 7px;align-items:end}
-.product-editor .product-price-row label,.product-editor .product-stock-row label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;margin:0;white-space:nowrap}
-.product-price-row input,.product-stock-row :is(input,select){min-width:0;width:100%;padding-inline:8px}
-.product-stock-row{display:grid;grid-template-columns:minmax(0,260px);gap:7px;margin-top:6px;align-items:end}
-.product-price-row small{grid-column:1/-1;font-size:.73rem}
-#base-product-price[hidden]{display:none}
- .product-editor{gap:10px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+ .product-editor{gap:10px;grid-template-columns:minmax(0,1fr);align-items:start}
 .product-editor .editor-column{display:grid;gap:10px;min-width:0}
 .product-editor .editor-name,.product-editor .editor-section{border:1px solid var(--stroke);border-radius:12px;background:var(--surface);min-width:0}
 .product-editor .editor-name{padding:8px 11px;background:var(--canvas)}
@@ -298,18 +285,12 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 .adm-summary-metrics{display:grid;grid-template-columns:repeat(var(--summary-cols),minmax(0,1fr));gap:8px}
 .adm-summary .adm-summary-sales{--summary-cols:2}
 .adm-summary .adm-summary-tasks{--summary-cols:3}
-.adm-summary .adm-summary-catalog{grid-template-columns:repeat(5,minmax(0,1fr))}
 .adm-summary .adm-summary-metrics button{min-width:0;min-height:65px;text-align:left;padding:8px 10px}
 .adm-summary .adm-summary-metrics strong{font-size:1.14rem}
-.adm-summary .adm-summary-catalog b{font-size:1.2rem}
-.adm-summary .adm-summary-catalog span{display:block;overflow-wrap:anywhere}
 .adm-summary .adm-summary-actions{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .adm-summary .adm-summary-actions>*{display:grid;place-items:center;min-width:0;text-align:center}
 @media(max-width:660px){
   .adm-summary-groups{grid-template-columns:1fr;gap:0}
-  .adm-summary .adm-summary-catalog{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .adm-summary .adm-summary-catalog>*{grid-column:span 2}
-  .adm-summary .adm-summary-catalog>*:nth-last-child(-n+2){grid-column:span 3}
   .adm-summary .adm-summary-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
@@ -319,46 +300,92 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
   .adm-summary .adm-summary-metrics,.adm-summary .adm-summary-catalog{gap:6px}
   .adm-summary .adm-summary-metrics button{min-height:48px;padding:6px 8px;font-size:.75rem;line-height:1.15}
   .adm-summary .adm-summary-metrics strong{margin-bottom:3px;font-size:1.07rem;line-height:1.2}
-  .adm-summary .adm-summary-catalog div{min-height:47px;padding:6px 8px;box-shadow:none}
-  .adm-summary .adm-summary-catalog b{font-size:1.06rem}
-  .adm-summary .adm-summary-catalog span{font-size:.72rem;line-height:1.2}
   .adm-summary .adm-summary-actions{margin-top:10px;gap:6px}
   .adm-summary .adm-summary-actions>*{min-height:44px;padding:6px;font-size:.78rem;line-height:1.2}
   .adm-summary .summary-card-label{display:block}
 }
 
+/* Navegación principal y herramientas de la sección actual */
+:root{--ac:#c80e20;--stroke:#e6dfda;--surface:#fff;--canvas:#faf8f6}
+header{z-index:40;padding-block:8px}
+.nv button{border-color:transparent;font-weight:600;min-height:40px}
+.nv button.on{box-shadow:none}
+.nv button[data-page=out]{margin-top:4px;border-top:1px solid var(--stroke);color:var(--mu)}
+.admin-tabs{display:flex;align-items:center;gap:2px;margin-bottom:14px;padding:3px;background:#f6f3f1;border-radius:11px}
+.admin-tabs button{flex:1;min-width:0;padding:7px 3px;border:none;background:transparent;font-size:.85rem;line-height:1.2;min-height:36px;color:#655d58}
+.admin-tabs .on{color:var(--ac);background:white;box-shadow:0 1px 4px #23090c1c;border-radius:8px}
+.settings-back,.inventory-caption button{background:none;border:none;padding:4px 0;color:var(--ac);font-size:.84rem}
+.settings-back{margin:0 0 8px}
+.adm .admin-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:6px}
+.admin-settings-grid button{font-size:.88rem;padding:8px 10px;overflow-wrap:anywhere}
+#maint-toggle[aria-pressed=true]{border-color:var(--ac);color:var(--ac);background:#fff4f5}
+.new-category>summary{font-weight:700;color:var(--ac);font-size:.88rem;cursor:pointer;padding:8px 0}
+.adm-summary .adm-summary-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.adm-summary-metrics strong{display:block;color:var(--ac)}
+#admin-menu[hidden],.inventory-caption [hidden],.item-secondary[hidden],.product-editor [hidden]{display:none!important}
 @media(max-width:759px){
-  .lay.nav-open{gap:8px}
-  .lay.nav-open>.nv{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:7px;max-height:none;overflow:visible;align-content:start}
-  .lay.nav-open>.nv h4{margin:4px 0 0;padding:2px 4px;font-size:.67rem;line-height:1.1}
-  .lay.nav-open>.nv h4:first-child{margin-top:0}
-  .lay.nav-open>.nv button{grid-column:span 2;min-width:0;min-height:44px;padding:4px 5px;font-size:.7rem;line-height:1.12;overflow-wrap:break-word}
-  .lay.nav-open>.nv :is(h4:first-child+button,#maint-toggle){grid-column:span 3}
-  .lay.nav-open>.nv .admin-nav-icon{display:inline-block;margin-inline-end:2px}
-  .lay.nav-open>.adm:has(>.adm-summary){display:none}
-  .lay.nav-open>.nv button.on{box-shadow:none}
+  #admin-menu:not([hidden]){display:flex;align-items:center;gap:5px;min-height:36px}
+  .admin-header-actions #vc{min-height:36px;padding-block:6px}
+  .lay.nav-open>.nv{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px}
+  .lay.nav-open>.nv button{min-width:0;min-height:38px;padding:6px 2px;font-size:.8rem;text-align:center}
+  .lay.nav-open>.nv button[data-page=out]{margin:0;border-color:transparent}
+  .lay.nav-open>.nv :is([data-page=prod],[data-page=cat],[data-page=settings]){display:none}
+  .admin-tabs{margin-bottom:10px}
+  .admin-tabs button{font-size:clamp(.69rem,3.1vw,.84rem)}
+  .admin-tabs button[data-page=renewals]{flex:1.35}
+  .admin-settings-grid button{font-size:.8rem;padding:6px}
+  main{padding:10px}
+  #toast{bottom:calc(78px + env(safe-area-inset-bottom));width:max-content;max-width:90vw;font-size:.85rem}
 }
-@media(max-width:759px) and (max-height:700px){
-  .lay.nav-open>.nv{gap:2px 4px;padding:5px}
-  .lay.nav-open>.nv h4{margin-top:2px;padding-block:0}
-  .lay.nav-open{gap:5px}
+@media(max-width:370px){.brand .brand-text{font-size:.72rem}.admin-header-actions :is(button,a){padding-inline:6px;font-size:.74rem}}
+
+/* Una fila por tarjeta. Las variantes conservan su propio registro. */
+.inventory-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.inventory-tools :is(input,select){margin:0;min-height:39px;min-width:0;padding:7px 9px;font-size:.88rem}
+.inventory-caption{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;min-height:32px}
+#product-results{border-top:1px solid var(--stroke)}
+#product-results>:is(.inventory-row,.inventory-group){border-bottom:1px solid var(--stroke)}
+.inventory-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:7px 12px;align-items:center;padding:9px 0;list-style:none}
+.inventory-row img{width:52px;height:40px;object-fit:contain;border:1px solid #eee8e3;border-radius:8px;display:block;background:white;padding:2px}
+.item-text{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.item-text strong{display:block;font-size:.94rem}
+.item-text small{display:block;color:var(--mu);font-size:.8rem;margin-top:4px}
+.state-in{color:#126744}
+.state-out,.state-paused{color:var(--ac)}
+.item-actions,.item-secondary{display:flex;gap:5px}
+.item-actions button,.item-secondary button,.plan-tools button,.show-more,.admin-heading .pri{min-height:36px;font-size:.82rem;padding:6px 10px;border-radius:9px}
+.item-actions button:first-child{color:var(--ac)}
+.item-actions .item-more{padding:0;min-width:36px;letter-spacing:1px}
+.item-more[aria-expanded=true]{background:#f8efee;border-color:var(--ac)}
+.item-secondary{grid-column:1/-1;justify-content:flex-end;flex-wrap:wrap}
+.inventory-group summary{cursor:pointer}
+.inventory-group summary::-webkit-details-marker{display:none}
+.inventory-group[open] .variant-arrow{transform:rotate(225deg)}
+.variant-arrow{width:9px;height:9px;margin:0 14px;transform:rotate(45deg);border:solid var(--ac);border-width:0 2px 2px 0}
+.inventory-options{background:#faf8f6;border-radius:10px;padding:0 10px;margin:0 0 8px}
+.inventory-options>*+*{border-top:1px solid var(--stroke)}
+.inventory-options .variant,.variant-link{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:.83rem;gap:7px}
+.variant-link{width:100%;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;overflow-wrap:anywhere;border:0;border-radius:0;background:none;padding:11px 0}
+.variant-link span:last-child{color:var(--ac)}
+.show-more{display:block;margin:12px auto 0}
+@media(max-width:620px){
+ .inventory-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .inventory-tools input{grid-column:1/-1}
+ .inventory-row{grid-template-columns:43px minmax(0,1fr) auto;gap:6px 8px;padding:8px 0}
+ .inventory-row img{width:43px;height:35px}
+ .item-text strong{font-size:.86rem}
+ .item-text small{font-size:.74rem;margin-top:3px}
+ .item-actions button{padding-inline:8px;font-size:.78rem}
+ .item-secondary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .item-secondary button{font-size:.73rem;padding:3px;overflow-wrap:anywhere}
 }
+@media(max-width:360px){.item-secondary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(max-width:520px){
   .adm:has(>#product-results){padding:12px}
   .adm:has(>#product-results)>.admin-heading{gap:8px;margin-bottom:7px}
   .adm:has(>#product-results)>.admin-heading h2{font-size:1.1rem}
   .adm:has(>#product-results)>.admin-heading button{font-size:.8rem;padding:5px 9px}
-  .adm:has(>#product-results)>.admin-filters{gap:5px 8px;padding:7px;margin-bottom:5px}
-  .adm:has(>#product-results)>.admin-filters label{font-size:.73rem}
-  .adm:has(>#product-results)>.admin-filters :is(input,select){margin:2px 0 0;padding:6px 8px;min-height:36px}
-  #product-count{margin:6px 0;font-size:.75rem}
-  #product-results .ar{grid-template-columns:48px minmax(0,1fr);gap:5px 8px;padding:6px;margin:0 0 6px}
-  #product-results .ar>img{width:48px;height:38px}
-  #product-results .ar b{font-size:.85rem}
-  #product-results .ar small{font-size:.72rem;line-height:1.2}
-  #product-results .ab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-  #product-results .ab button{min-width:0;min-height:44px;padding:3px 1px;font-size:.7rem;line-height:1.1;overflow-wrap:break-word}
 }
 
 .catalog-order-position-short{display:none}
@@ -510,6 +537,16 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 .admin-mobile-dock{display:none}
 .admin-settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-top:12px}
 .admin-settings-grid button{text-align:left;min-height:44px}
+.admin-settings-group{margin:8px 0;border:1px solid var(--stroke);border-radius:10px;background:var(--surface);overflow:hidden}
+.admin-settings-group>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;font-weight:700;cursor:pointer;list-style:none}
+.admin-settings-group>summary::-webkit-details-marker{display:none}
+.admin-settings-group>summary:after{content:'+';color:var(--ac);font-size:1.15rem}
+.admin-settings-group[open]>summary:after{content:'−'}
+.admin-settings-group .admin-settings-grid{padding:0 8px 8px;margin:0}
+.account-exit{margin-top:12px;width:100%}
+.maintenance-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:10px 12px;border:1px solid var(--stroke);border-radius:10px;background:var(--canvas)}
+.maintenance-setting small{display:block;color:var(--mu);font-size:.76rem}
+.maintenance-setting button{flex:none}
 @media(max-width:759px){
  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
  .admin-mobile-dock{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px max(10px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-right));border-top:1px solid var(--stroke);background:color-mix(in srgb,var(--surface) 96%,transparent);backdrop-filter:blur(12px);box-shadow:0 -4px 14px #1c1c1c0d}
@@ -556,44 +593,6 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 .product-editor #product-subcategory-options label{min-height:36px}
 
 
-/* Disponibilidad junto a los precios */
-.product-price-stock-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,190px);gap:8px;align-items:end}
-.product-price-stock-row #base-product-price{min-width:0}
-.product-price-stock-row .product-stock-row{grid-template-columns:minmax(0,1fr);margin:0}
-@media(max-width:420px){.product-price-stock-row{grid-template-columns:minmax(0,1fr)}}
-
-
-/* Duración, unidad y disponibilidad en una fila */
-.product-editor .access-duration-stock-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:end}
-.product-editor .access-duration-stock-row>div{display:grid;gap:4px;min-width:0}
-.product-editor .access-duration-stock-row label{margin:0;white-space:nowrap}
-.product-editor .access-duration-stock-row :is(input,select){width:100%;min-width:0;padding-inline:7px}
-@media(max-width:420px){
- .product-editor .access-duration-stock-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
- .product-editor .access-duration-stock-row label{font-size:.72rem}
- .product-editor .access-duration-stock-row :is(input,select){padding-inline:5px}
-}
-
-/* Nombre e imagen agrupados en un único bloque compacto. */
-.product-identity-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:center;margin:0 0 10px;padding:11px 13px;border:1px solid var(--stroke);border-radius:12px;background:var(--canvas)}
-.product-identity-row>.editor-name,.product-identity-row>.editor-section{min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent}
-.product-identity-row>.editor-section{display:grid;grid-template-columns:64px minmax(0,1fr);gap:2px 9px;align-items:center}
-.product-identity-row>.editor-section h3{grid-column:1/-1;margin:0;padding:0 0 3px;border:0;font-size:.78rem;color:var(--muted)}
-.product-identity-row>.editor-section fieldset{display:contents}
-.product-identity-row #pv{grid-column:1;grid-row:2/4;width:64px;height:52px;margin:0;object-fit:contain;border:1px solid var(--stroke);border-radius:7px;background:var(--surface)}
-.product-identity-row>.editor-section label{grid-column:2;margin:0;font-size:.76rem}
-.product-identity-row #pfile{grid-column:2;width:100%;min-width:0;max-width:100%;padding:3px;border:0;background:transparent;font-size:.68rem}
-.product-identity-row>.editor-name label{margin:0 0 4px;font-size:.8rem}
-.product-identity-row>.editor-name input{min-width:0;margin:0;padding:9px 10px;font-size:.92rem}
-@media(max-width:520px){.product-identity-row{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:8px;padding:9px}.product-identity-row>.editor-section{grid-template-columns:48px minmax(0,1fr);gap:2px 6px}.product-identity-row #pv{width:48px;height:44px}.product-identity-row>.editor-section h3{font-size:.7rem}.product-identity-row>.editor-section label{font-size:.7rem}.product-identity-row #pfile{font-size:.58rem;padding:1px}.product-identity-row>.editor-name input{padding:8px 7px;font-size:.82rem}}
-
-/* Mantiene los cinco datos del plan alineados en una sola fila. */
-.plan-editor-row{grid-template-columns:minmax(0,1.35fr) repeat(4,minmax(0,.85fr));gap:6px;padding:8px;align-items:end}
-.plan-editor-row>label{min-width:0;font-size:.74rem;line-height:1.15}
-.plan-editor-row input,.plan-editor-row select{width:100%;min-width:0;padding:7px 6px;font-size:.82rem}
-.plan-editor-row>button{grid-column:1/-1;justify-self:start;padding:5px 10px;font-size:.76rem}
-@media(max-width:520px){.plan-editor-row{grid-template-columns:minmax(0,1.2fr) repeat(4,minmax(0,.8fr));gap:4px;padding:6px}.plan-editor-row>label{font-size:.62rem;overflow-wrap:anywhere}.plan-editor-row input,.plan-editor-row select{padding:6px 3px;font-size:.72rem}}
-
 .product-editor .editor-actions{flex-wrap:wrap}
 .product-save-error{flex:0 0 100%;margin:0 0 6px;padding:8px 10px;border:1px solid #b3261e44;border-radius:8px;background:#b3261e09;color:var(--ac);font-size:.82rem;line-height:1.4}
 .product-save-error[hidden]{display:none}
@@ -636,12 +635,51 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 .product-editor .product-card-fields>fieldset>legend{padding:0;margin:0 0 4px;font-size:.8rem;font-weight:700;color:var(--tx)}
 .product-editor .product-card-fields>fieldset:last-child>p.mu{margin:0 0 6px;font-size:.75rem;line-height:1.4}
 @media(max-width:759px){.product-editor .product-card-fields{gap:10px;padding:8px 9px 9px}}
+/* Edición compacta de producto y planes */
+.product-identity-row{display:flex;align-items:center;gap:12px;min-width:0}
+.product-identity-row>.editor-name{flex:1;min-width:0;margin:0;padding:0;border:0;background:none}
+.product-editor .product-logo{position:relative;display:grid;gap:3px;margin:0;text-align:center;cursor:pointer;color:var(--ac);font-size:.75rem}
+.product-editor .product-logo #pv{display:block;width:68px;height:51px;object-fit:contain;border-radius:9px;border:1px solid var(--stroke);background:white;margin:0;padding:2px}
+.product-logo #pfile{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;height:100%;width:100%}
+.product-logo:focus-within{outline:2px solid var(--ac);border-radius:8px}
+.product-editor .editor-pair,.product-editor .editor-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.product-editor .editor-prices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.product-editor .editor-prices :is(input,select){padding-inline:6px;font-size:.9rem}
+.product-editor .product-card-fields :is(label,.product-sub-heading strong){font-size:.8rem;line-height:1.3;margin:0}
+.product-editor .product-card-fields :is(input:not([type=checkbox]),select){min-height:38px;margin-bottom:0}
+.product-editor #category-picker-summary,.product-editor #product-subcategory-summary{font-size:.89rem;min-height:38px;padding:7px 9px}
+.product-editor .no-subs{display:block;font-size:.82rem;padding:9px 0}
+.product-editor #pu{display:block;margin:4px 0 0;font-size:.75rem}
+.product-editor #pu:empty{display:none}
+.product-editor .plan-tools{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.plan-tools button{color:var(--ac);flex:none}
+.plan-tools small{font-size:.73rem}
+.product-editor .editor-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:0;z-index:4}
+.product-editor .editor-actions button,.product-editor .product-customer-details>summary{min-height:40px;padding:9px 12px;font-size:.88rem}
+.product-editor .product-save-error{grid-column:1/-1}
+.product-editor .product-customer-details textarea{resize:vertical}
+@media(min-width:1050px){
+ .product-editor .editor-column{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:14px}
+ .product-identity-row{grid-column:1/-1}
+}
+@media(max-width:759px){
+ .product-editor .editor-actions{bottom:calc(60px + env(safe-area-inset-bottom));padding:6px 0}
+ .product-editor .product-card-fields{gap:8px}
+}
+@media(max-width:480px){
+ .product-editor .editor-prices{gap:5px;grid-template-columns:1fr 1fr 1fr 1.18fr}
+ .product-editor .editor-prices :is(input,select),.product-editor .plan-row-fields :is(input,select){padding-inline:4px;font-size:.85rem}
+ .product-editor .editor-prices label{font-size:.73rem}
+}
+@media(max-width:370px){
+ .product-editor .editor-prices,.product-editor .plan-row-details .plan-row-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head>
 <body>
 <header>
   <div class="brand"><div class="lg">KS</div><span class="brand-text">Administración</span></div>
   <div class="admin-header-actions">
-    <button type="button" id="admin-install">Instalar app</button>
+    <button type="button" hidden id="admin-menu" class="admin-menu-trigger" aria-expanded="false" aria-controls="admin-navigation" onclick="toggleAdminMenu(this)">Menú <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     <a class="btn" id="vc" href="/">Ver catálogo</a>
   </div>
 </header>
@@ -657,7 +695,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #b3261e22}
 /* ===== CONFIGURACIÓN ===== */
 const CFG={
 
-  CATALOGO:'keen-store-rediseno-v20.html'    // Nombre del archivo del catálogo (para el botón "Ver catálogo")
+  CATALOGO:'index.html'
 };
 document.getElementById('vc').href=CFG.CATALOGO;
 /* Catálogo original (se usa solo si aún no hay datos guardados) */
@@ -678,7 +716,14 @@ function clearImagePreview(){
   if(adminImagePreview)URL.revokeObjectURL(adminImagePreview);
   adminImagePreview=null;
 }
-function modal(h){clearImagePreview();$('#app').innerHTML=(ADM.ok?'<div class="lay"><button type="button" class="admin-menu-trigger" aria-expanded="false" aria-controls="admin-navigation" onclick="toggleAdminMenu(this)">Secciones del panel <span aria-hidden="true">☰</span></button>'+NAV()+'<div class="card adm">'+h+'</div></div>'+MOBILE_DOCK():'<div class="card adm">'+h+'</div>');window.scrollTo(0,0)}
+function modal(h){
+  clearImagePreview();
+  const trigger=$('#admin-menu');
+  trigger.hidden=!ADM.ok;
+  trigger.setAttribute('aria-expanded','false');
+  $('#app').innerHTML=ADM.ok?`<div class="lay">${NAV()}<div class="card adm">${adminSubnav()}${h}</div></div>${MOBILE_DOCK()}`:`<div class="card adm">${h}</div>`;
+  window.scrollTo(0,0);
+}
 function closeM(){admLock()}
 /* ===== PANEL ===== */
 const TIPOS=['Invitación','Cuenta completa','Perfil','Acceso','Dominio','Código digital','Enlace de descarga'];        // edita esta lista para agregar/quitar tipos
@@ -739,7 +784,7 @@ function adminGoogleUrl(){
 }
 function admLock(){
   const installed=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  modal('<h2>⚙️ Panel de administración</h2><p class="mu">Entra con la cuenta de Google autorizada.</p>'+
+  modal('<h2>Administración</h2><p class="mu">Entra con la cuenta de Google autorizada.</p>'+
     '<a class="btn pri w" href="'+esc(adminGoogleUrl())+'">Entrar con Google</a>'+
     (installed?'<p class="mu admin-login-help">Si Google no abre aquí, abre el panel en Safari o Chrome.</p>'+
       '<a class="btn w" href="'+esc(adminRedirectUrl())+'" target="_blank" rel="noopener">Abrir panel en el navegador</a>':''));
@@ -897,30 +942,118 @@ async function admMoveTaxonomy(index,step){
   }
   toast('Orden publicado');
 }
+const expandedProducts=new Set();
 function admList(){
   ADM.tab='prod';
   const filters=ADM.productFilters||{};
-  modal(`<div class="admin-heading"><h2>Productos</h2><button class="pri" onclick="admForm()">➕ Nuevo producto</button></div>
-    <div class="admin-filters">
-      <label>Buscar producto<input type="search" id="product-query" value="${esc(filters.query||'')}" oninput="admFilterProducts()" placeholder="Nombre, categoría o tipo"></label>
-      <label>Categoría<select id="product-category" onchange="admFilterProducts()"><option value="">Todas</option>${CATS.filter(([key])=>key!=='all').map(([key,label])=>`<option value="${esc(key)}"${key===filters.category?' selected':''}>${esc(label)}</option>`).join('')}</select></label>
-      <label>Disponibilidad<select id="product-stock" onchange="admFilterProducts()"><option value="">Todas</option><option value="in"${filters.stock==='in'?' selected':''}>Con stock</option><option value="low"${filters.stock==='low'?' selected':''}>Stock bajo (1 a 3)</option><option value="out"${filters.stock==='out'?' selected':''}>Sin stock</option></select></label>
+  modal(`<div class="admin-heading"><h2>Productos</h2><button class="pri" onclick="admForm()">+ Nuevo producto</button></div>
+    <div class="inventory-tools">
+      <input type="search" id="product-query" aria-label="Buscar producto o plan" value="${esc(filters.query||'')}" oninput="admFilterProducts()" placeholder="Buscar producto o plan">
+      <select id="product-category" aria-label="Categoría" onchange="admFilterProducts()"><option value="">Categorías</option>${CATS.filter(([key])=>key!=='all').map(([key,label])=>`<option value="${esc(key)}"${key===filters.category?' selected':''}>${esc(label)}</option>`).join('')}</select>
+      <select id="product-stock" aria-label="Estado" onchange="admFilterProducts()">
+        ${[['','Estados'],['visible','Visibles'],['in','Con stock'],['low','Stock bajo'],['out','Agotados'],['paused','Pausados'],['hidden','Ocultos']].map(([value,label])=>`<option value="${value}"${filters.stock===value?' selected':''}>${label}</option>`).join('')}
+      </select>
     </div>
-    <p class="mu admin-count" id="product-count" aria-live="polite"></p><div id="product-results"></div>`);
-  admFilterProducts();
+    <div class="inventory-caption"><span class="mu" id="product-count" aria-live="polite"></span>
+      <button type="button" id="reset-products" onclick="ADM.productFilters={};admList()">Limpiar</button></div>
+    <div id="product-results"></div>`);
+  admFilterProducts(ADM.listLimit||15);
 }
-function admFilterProducts(){
+function adminProductState(p){
+  if(p.paused)return 'paused';
+  const visible=productPlacements(p).some(({category,subs=[]})=>!catalogHidden(category)&&(!subs.length||subs.some(s=>!catalogHidden(category,s))));
+  return visible?(p.st===0?'out':'in'):'hidden';
+}
+function adminProductGroups(products){
+  const groups=new Map();
+  for(const p of products){
+    const family=catalogFamily(p),key=catalogGroupKey(p,family);
+    if(!groups.has(key))groups.set(key,{family,items:[]});
+    groups.get(key).items.push(p);
+  }
+  return [...groups.values()];
+}
+function productActions(p){
+  return `<div class="item-actions">
+    <button type="button" onclick="admForm(${p.id})" aria-label="Editar ${esc(p.n)}">Editar</button>
+    <button type="button" id="more-${p.id}" class="item-more" aria-label="Más opciones de ${esc(p.n)}" aria-expanded="false" aria-controls="actions-${p.id}" onclick="toggleProductActions(this)">•••</button>
+  </div>
+  <div id="actions-${p.id}" class="item-secondary" hidden>
+    <button type="button" id="stock-${p.id}" onclick="admToggleStock(${p.id})">${p.st===0?'Reponer stock':'Marcar agotado'}</button>
+    <button type="button" onclick="admPauseProduct(${p.id})">${p.paused?'Reactivar':'Pausar'}</button>
+    <button type="button" onclick="admForm(${p.id},true)">Duplicar</button>
+    <button type="button" class="del" onclick="admDel(${p.id})">Eliminar</button>
+  </div>`;
+}
+function toggleProductActions(button){
+  const actions=document.getElementById(button.getAttribute('aria-controls'));
+  const show=actions.hidden;
+  for(const open of document.querySelectorAll('.item-more[aria-expanded="true"]')){
+    document.getElementById(open.getAttribute('aria-controls')).hidden=true;
+    open.setAttribute('aria-expanded','false');
+  }
+  actions.hidden=!show;
+  button.setAttribute('aria-expanded',String(show));
+}
+function adminItemPrice(p){
+  const plans=storePlans(p);
+  return plans.length?Math.min(...plans.map(plan=>plan.price)):p.p;
+}
+function adminItemMeta(p){
+  const state=adminProductState(p);
+  const label={paused:'Pausado',hidden:'Oculto',in:'Con stock',out:'Agotado'}[state];
+  const plans=storePlans(p);
+  const detail=plans.length?`${plans.length} ${plans.length===1?'plan':'planes'}`:catalogDuration(p);
+  return `<small>${plans.length>1?'Desde ':''}${money(adminItemPrice(p))}${detail?' · '+esc(detail):''} · <span class="state-${state}">${label}</span></small>`;
+}
+function adminProductRow({family,items}){
+  const [p]=items;
+  const image=`<img loading="lazy" src="${esc(p.img||tile())}" alt="">`;
+  const plans=storePlans(p);
+  if(items.length===1&&!plans.length){
+    return `<div class="inventory-row">${image}<div class="item-text"><strong>${esc(p.n)}</strong>${adminItemMeta(p)}</div>${productActions(p)}</div>`;
+  }
+  const multiple=items.length>1;
+  const count=multiple?items.length:plans.length;
+  const options=multiple?items.slice().sort((a,b)=>a.p-b.p).map(item=>{
+    const label=familyOptionLabel(item);
+    const name=label===catalogDuration(item)?item.n:label;
+    return `<div class="inventory-row variant"><div class="item-text"><strong>${esc(name)}</strong>${adminItemMeta(item)}</div>${productActions(item)}</div>`;
+  }).join(''):plans.map((plan,index)=>`<button class="variant-link" onclick="editListedPlan(${p.id},${index})"><span>${esc(plan.name)}</span><b>${money(plan.price)}</b><span>Editar</span></button>`).join('');
+  const active=items.filter(item=>adminProductState(item)==='in');
+  const price=Math.min(...(active.length?active:items).map(adminItemPrice));
+  const summary=multiple?`<small>${count} planes · Desde ${money(price)}${active.length<count?' · '+active.length+' disponibles':''}</small>`:adminItemMeta(p);
+  return `<details class="inventory-group" data-first="${p.id}"${expandedProducts.has(p.id)?' open':''} ontoggle="if(this.isConnected)this.open?expandedProducts.add(${p.id}):expandedProducts.delete(${p.id})">
+    <summary class="inventory-row">${image}<div class="item-text"><strong>${esc(multiple?family:p.n)}</strong>${summary}</div><span class="variant-arrow" aria-hidden="true"></span></summary>
+    <div class="inventory-options">${options}${multiple?'':`<div class="inventory-row variant"><b>Producto</b>${productActions(p)}</div>`}</div>
+  </details>`;
+}
+function editListedPlan(id,index){
+  admForm(id);
+  const row=document.querySelectorAll('.plan-editor-row')[index];
+  if(row)editProductPlan(row);
+}
+function admFilterProducts(limit=15){
   const filters=ADM.productFilters={query:v('product-query'),category:v('product-category'),stock:v('product-stock')};
-  const query=filters.query.trim().toLocaleLowerCase('es');
-  const products=P.filter(p=>(!filters.category||productPlacements(p).some(item=>item.category===filters.category))
-    &&(!filters.stock||(filters.stock==='low'?isLowStock(p):(filters.stock==='out')===(p.st===0)))
-    &&[p.n,p.c,p.s,p.t].filter(Boolean).join(' ').toLocaleLowerCase('es').includes(query));
-  $('#product-count').textContent=products.length+' de '+P.length+' productos';
-  const rows=products.map(p=>`<div class="ar"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.n)}</b>
-    <small>${p.t?esc(p.t)+' · ':''}${esc(p.c)}${productSubcategories(p).length?' · '+esc(productSubcategories(p).join(' / ')):''}</small>
-    <small>${p.paused?'Pausado · ':''}${money(p.p)} · ${p.st==null?'Stock ilimitado':p.st===0?'Agotado':'Stock '+esc(p.st)}</small></div>
-    <div class="ab"><button id="stock-${p.id}" type="button" class="stock-toggle" aria-pressed="${p.st!==0}" onclick="admToggleStock(${p.id})">${p.st===0?'Sin stock':'Con stock'}</button><button onclick="admForm(${p.id})">Editar</button><button onclick="admForm(${p.id},true)">Duplicar</button><button onclick="admPauseProduct(${p.id})">${p.paused?'Reactivar':'Pausar'}</button><button class="del" onclick="admDel(${p.id})">Eliminar</button></div></div>`).join('');
-  $('#product-results').innerHTML=rows||'<p class="mu">No hay productos que coincidan.</p>';
+  const normalize=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/\p{M}/gu,'');
+  const query=normalize(filters.query.trim());
+  const products=P.filter(p=>{
+    const placements=productPlacements(p);
+    if(filters.category&&!placements.some(item=>item.category===filters.category))return false;
+    const state=adminProductState(p);
+    if(filters.stock==='low'){if(!isLowStock(p))return false}
+    else if(filters.stock==='visible'){if(!['in','out'].includes(state))return false}
+    else if(filters.stock&&filters.stock!==state)return false;
+    return !query||normalize([p.n,p.t,catalogFamily(p),catalogDuration(p),...placements.flatMap(item=>[item.category,...(item.subs||[])]),...storePlans(p).map(plan=>plan.name)].join(' ')).includes(query);
+  });
+  const groups=adminProductGroups(products);
+  const shown=Math.min(groups.length,limit);
+  ADM.listLimit=limit;
+  $('#product-count').textContent=`${shown} de ${groups.length} ${groups.length===1?'tarjeta':'tarjetas'}`;
+  $('#reset-products').hidden=!query&&!filters.category&&!filters.stock;
+  $('#product-results').innerHTML=groups.slice(0,shown).map(adminProductRow).join('')||
+    '<p class="mu">No hay coincidencias.</p>';
+  if(shown<groups.length)$('#product-results').insertAdjacentHTML('beforeend','<button class="show-more" onclick="admFilterProducts(ADM.listLimit+15)">Mostrar más</button>');
 }
 function isLowStock(p){return !p.paused&&p.st>0&&p.st<=3}
 async function admPauseProduct(id){
@@ -945,7 +1078,7 @@ async function admToggleStock(id){if(publishing)return;
   const top=window.scrollY;
   admList();
   window.scrollTo(0,top);
-  ($('#stock-'+id)||$('#product-stock')).focus({preventScroll:true});
+  ($('#more-'+id)||$('#product-stock')).focus({preventScroll:true});
   toast(available?'Producto con stock':'Producto sin stock');
 }
 const MAX_STORE_IMAGE_BYTES=149999;
@@ -1038,7 +1171,7 @@ async function uploadStoreImage(input,kind){
     input.removeAttribute('aria-busy');
   }
 }
-function admPick(){prepareStoreImage($('#pfile'),$('#pv'),'cover','product')}
+function admPick(){prepareStoreImage($('#pfile'),$('#pv'),'contain','product')}
 function productSubcategories(product){
   const members=Array.isArray(product.subcategories)?product.subcategories:[product.s];
   return [...new Set(members.filter(name=>typeof name==='string'&&name.trim()))].slice(0,4);
@@ -1067,7 +1200,7 @@ function productCategoryPickerMarkup(categories,product){
   if(!selected.size&&categories.length)selected.add(categories[0]);
   const primary=categories.includes(product.c)?product.c:(categories[0]||'');
   const summary=[...selected].join(' · ')||'Elige categorías';
-  return `<label id="category-picker-label">Categorías del producto</label>
+  return `<label id="category-picker-label">Categorías</label>
     <details id="category-picker" class="category-multi-picker">
       <summary id="category-picker-summary">${esc(summary)}</summary>
       <div id="category-picker-options" class="category-picker-options" role="group" aria-label="Elige varias categorías">
@@ -1102,7 +1235,7 @@ function admCatSel(selected=[]){
     <div id="product-subcategory-options" class="category-picker-options" role="group" aria-label="Elige varias subcategorías">
       ${subs.map((name,index)=>`<label><input type="checkbox" id="subcategory-option-${index}" data-product-subcategory value="${esc(name)}"${members.includes(name)?' checked':''} onchange="admSubLimit(this)"><span>${esc(name)}</span></label>`).join('')}
     </div>
-  </details>`:'<p class="mu">Esta categoría todavía no tiene subcategorías.</p>';
+  </details>`:'<span class="mu no-subs">Sin subcategorías</span>';
   admSubLimit();
 }
 function admSubLimit(changed){
@@ -1125,21 +1258,9 @@ function readExtraCategories(){
     .map(input=>({category:input.value,subs:JSON.parse(input.dataset.subs||'[]')}));
 }
 const playerIdOrderField={l:'ID de jugador',ph:'Ej: 123456789'};
-const typeOrderHelp={
-  'Código digital':'Entrega el código de canje por WhatsApp.',
-  'Enlace de descarga':'Entrega el enlace de descarga por WhatsApp.',
-  playerId:'Se pide el ID del jugador para realizar la recarga.',
-  Perfil:'Se pide WhatsApp y el comprobante de pago.',
-  'Cuenta completa':'Se pide WhatsApp y el comprobante de pago.',
-  'Invitación':'Se pide un correo para enviar la invitación.',
-  Acceso:'Se pide un correo para enviar el acceso.',
-  Dominio:'Se pide WhatsApp y el comprobante de pago.'
-};
 function admTypeFields(){
-  const type=v('pt'),help=typeOrderHelp[type]||'';
-  $('#type-order-help').textContent=help;
-  $('#type-order-help').hidden=!help;
-  $('#custom-order-field').hidden=Boolean(help);
+  const type=v('pt');
+  $('#custom-order-field').hidden=Boolean(type);
 }
 function solesToUsdt(value){
   if(String(value??'').trim()==='')return null;
@@ -1149,7 +1270,7 @@ function solesToUsdt(value){
 }
 function updateUsdtPrice(){
   const usdt=solesToUsdt($('#pp').value);
-  $('#pu').value=usdt===null?'':usdt.toFixed(2);
+  $('#pu').textContent=usdt===null?'':usdt.toFixed(2)+' USDT';
 }
 const ACCESS_UNITS={days:'Días',months:'Meses',years:'Años'};
 const durationLabels={days:['día','días'],months:['mes','meses'],years:['año','años']};
@@ -1281,10 +1402,14 @@ document.addEventListener('keydown',event=>{
 });
 function updatePlanEditor(){
   const rows=[...document.querySelectorAll('.plan-editor-row')];
-  $('#base-product-price').hidden=rows.length>0;
+  $('#base-pricing').hidden=rows.length>0;
+  $('#plan-note').hidden=!rows.length;
   for(const row of rows){
-    const price=solesToUsdt(row.querySelector('[data-plan=price]').value);
+    const amount=row.querySelector('[data-plan=price]').value;
+    const price=solesToUsdt(amount);
     row.querySelector('[data-plan-usdt]').textContent=price===null?'':price.toFixed(2)+' USDT';
+    const duration=accessDurationLabel({amount:row.querySelector('[data-plan=amount]').valueAsNumber,unit:row.querySelector('[data-plan=unit]').value});
+    row.querySelector('.plan-row-details summary').textContent=price&&duration?money(amount)+' · '+duration:'Precio y duración';
   }
 }
 function addProductPlan(){
@@ -1315,7 +1440,7 @@ function readProductPlans(){
   });
 }
 function admForm(id,duplicate=false){
-  ADM.tab='prod';
+  ADM.tab='form';
   const source=id?prod(id):{};
   if(!source)return toast('Este producto ya no está en el catálogo. Vuelve a la lista.');
   const p=duplicate?{...source,n:source.n+' (copia)',paused:true}:source,cs=CATS.filter(c=>c[0]!='all').map(c=>c[0]);ADM.img=p.img||'';ADM.id=duplicate?0:id||0;ADM.paused=Boolean(p.paused);
@@ -1323,13 +1448,14 @@ function admForm(id,duplicate=false){
   modal(`<div class="admin-heading"><h2>${duplicate?'Duplicar producto':id?'Editar producto':'Nuevo producto'}</h2></div>
   ${duplicate?'<p class="mu">La copia se guardará pausada. Puedes reactivarla desde Productos.</p>':''}
 <div class="product-editor"><div class="editor-column"><div class="product-identity-row">
-  <div class="editor-name"><label for="pn">Nombre</label><input id="pn" maxlength="80" value="${esc(p.n||'')}" placeholder="Ej: Netflix Premium 1 mes"></div>
-  <section class="editor-section"><h3>Imagen de la tarjeta</h3><fieldset aria-label="Imagen">
-  <img id="pv" class="pv" alt="Vista previa" src="${esc(ADM.img||tile('gift','#e6dcff'))}">
-  <label for="pfile">Subir imagen</label><input id="pfile" type="file" accept="image/*" onchange="admPick()">
-  </fieldset></section>
+  <label class="product-logo" for="pfile">
+    <img id="pv" alt="" src="${esc(ADM.img||tile('gift','#f3efeb'))}">
+    <span>${ADM.img?'Cambiar':'Subir logo'}</span>
+    <input id="pfile" type="file" accept="image/*" onchange="admPick()">
+  </label>
+  <div class="editor-name"><label for="pn">Nombre</label><input id="pn" maxlength="80" value="${esc(p.n||'')}" placeholder="Ej. Netflix Premium"></div>
   </div>
-  <section class="editor-section product-card-details"><h3>Tarjeta del catálogo</h3><div class="product-card-fields">
+  <section class="editor-section product-card-details" aria-label="Tarjeta del catálogo"><div class="product-card-fields">
   <fieldset aria-label="Categoría y subcategoría">
   ${productCategoryPickerMarkup(cs,p)}
   <div class="product-sub-options" aria-labelledby="product-subs-title">
@@ -1338,42 +1464,41 @@ function admForm(id,duplicate=false){
     <div id="ps" onchange="admSubLimit()"></div>
   </div>
   </fieldset>
-  <fieldset aria-label="Tipo, duración y beneficios">
-  <label for="pt">Tipo de producto (etiqueta y pedido)</label><select id="pt" onchange="admTypeFields()"><option value="">— Sin tipo —</option><option value="playerId"${!p.t&&p.x?.l===playerIdOrderField.l&&p.x?.ph===playerIdOrderField.ph?' selected':''}>Recarga por ID de jugador</option>${TIPOS.map(t=>`<option${p.t==t?' selected':''}>${esc(t)}</option>`).join('')}</select>
-  <p id="type-order-help" class="mu" hidden></p>
-  <div id="custom-order-field"><label for="pxon"><input type="checkbox" id="pxon"${p.x?.l?' checked':''} aria-controls="pxfields" onchange="$('#pxfields').hidden=!this.checked"> Pedir un dato adicional</label>
+  <fieldset aria-label="Tipo y disponibilidad">
+  <div class="editor-pair"><div><label for="pt">Tipo</label><select id="pt" onchange="admTypeFields()"><option value="">— Sin tipo —</option><option value="playerId"${!p.t&&p.x?.l===playerIdOrderField.l&&p.x?.ph===playerIdOrderField.ph?' selected':''}>Recarga por ID de jugador</option>${TIPOS.map(t=>`<option${p.t==t?' selected':''}>${esc(t)}</option>`).join('')}</select>
+  </div><div><label for="pstock">Disponibilidad</label><select id="pstock"><option value="in"${p.st===0?'':' selected'}>Con stock</option><option value="out"${p.st===0?' selected':''}>Agotado</option></select></div></div>
+  <details id="custom-order-field" class="custom-order-details"${p.x?.l?' open':''}><summary>Dato adicional</summary><label for="pxon"><input type="checkbox" id="pxon"${p.x?.l?' checked':''} aria-controls="pxfields" onchange="$('#pxfields').hidden=!this.checked"> Pedir al cliente</label>
   <div id="pxfields"${p.x?.l?'':' hidden'}>
     <label for="pxl">Dato solicitado</label><input id="pxl" value="${esc(p.x?.l||'')}" placeholder="Ej: Correo, dominio o ID de jugador">
     <label for="pxp">Ejemplo (opcional)</label><input id="pxp" value="${esc(p.x?.ph||'')}" placeholder="Ejemplo que verá el cliente">
-  </div></div>
-  <div class="g2 access-duration-stock-row"><div><label for="access-amount">Duración</label><input id="access-amount" type="number" inputmode="numeric" min="0" step="1" value="${esc(p.accessDuration?.amount??'')}" placeholder="Ej. 30"></div>
-  <div><label for="access-unit">Unidad</label><select id="access-unit">${Object.entries(ACCESS_UNITS).map(([unit,label])=>`<option value="${unit}"${p.accessDuration?.unit===unit?' selected':''}>${label}</option>`).join('')}</select></div>
-  <div><label for="pstock">Disponibilidad</label><select id="pstock"><option value="in"${p.st===0?'':' selected'}>Con stock</option><option value="out"${p.st===0?' selected':''}>Agotado</option></select></div></div>
+  </div></details>
   </fieldset>
-  <fieldset aria-label="Precio y disponibilidad">
-  <div id="base-product-price" class="product-price-row">
-    <label for="pp"><span>Precio</span><input id="pp" type="number" inputmode="decimal" min="0" step="0.01" oninput="updateUsdtPrice()" aria-describedby="product-price-help" value="${p.p??''}"></label>
-    <label for="ppo"><span>P. anterior</span><input id="ppo" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="product-price-help" value="${esc(p.po??'')}"></label>
-    <label for="pu"><span>USDT</span><input id="pu" type="text" readonly aria-describedby="product-price-help" value="${solesToUsdt(p.p)?.toFixed(2)??''}"></label>
-    <small id="product-price-help" class="mu">S/ 0 = gratis · USDT automático</small>
-  </div>
-  </fieldset><fieldset><legend>Planes</legend>
-    <p class="mu">Stock compartido. Las ofertas se aplican al primer plan.</p>
-    <div id="product-plans" oninput="updatePlanEditor()">${(Array.isArray(p.plans)?p.plans:[]).map(planEditorRow).join('')}</div>
-    <button type="button" onclick="addProductPlan()">＋ Agregar plan</button>
+  <fieldset id="base-pricing" aria-label="Precio y duración">
+    <div class="editor-prices">
+      <label>Precio S/<input id="pp" type="number" inputmode="decimal" min="0" step=".01" oninput="updateUsdtPrice()" value="${esc(p.p??'')}"></label>
+      <label>Antes S/<input id="ppo" type="number" inputmode="decimal" min="0" step=".01" value="${esc(p.po??'')}"></label>
+      <label>Duración<input id="access-amount" type="number" inputmode="numeric" min="0" step="1" value="${esc(p.accessDuration?.amount??'')}" placeholder="—"></label>
+      <label>Unidad<select id="access-unit">${Object.entries(ACCESS_UNITS).map(([unit,label])=>`<option value="${unit}"${p.accessDuration?.unit===unit?' selected':''}>${label}</option>`).join('')}</select></label>
+    </div>
+    <output class="mu" id="pu" for="pp"></output>
+  </fieldset>
+  <fieldset aria-label="Planes">
+    <div id="product-plans" oninput="updatePlanEditor()">${storePlans(p).map(planEditorRow).join('')}</div>
+    <div class="plan-tools"><button type="button" onclick="addProductPlan()">+ Agregar plan</button><small id="plan-note" class="mu">Stock compartido · Oferta en el primer plan</small></div>
   </fieldset>
   </div></section>
-  <section class="editor-section product-customer-details"><h3>Detalle para el cliente</h3><fieldset aria-label="Detalle para el cliente">
+  <details class="editor-section product-customer-details"${window.matchMedia('(min-width:1050px)').matches?' open':''}><summary>Descripción y condiciones</summary><fieldset aria-label="Detalle para el cliente">
   <label for="desc-access">Qué recibe el cliente</label><textarea id="desc-access" rows="1" maxlength="240" placeholder="Ej. 1 perfil privado con PIN">${esc(description.access)}</textarea>
-  <label for="desc-benefits">Beneficios de la descripción <span class="mu">(opcional)</span></label><textarea id="desc-benefits" rows="2" maxlength="160" aria-describedby="desc-benefits-help" placeholder="4K Ultra HD&#10;Sin anuncios">${esc(productDescriptionBenefits(p).join('\n'))}</textarea>
-  <small id="desc-benefits-help" class="mu">Hasta 2, uno por línea. Vacío = no se muestran.</small>
-  <label for="desc-warranty">Garantía <span class="mu">(opcional)</span></label><input id="desc-warranty" maxlength="70" value="${esc(description.warranty||'')}" placeholder="Ej. 30 días de reemplazo">
-  <label for="desc-rule">Condiciones <span class="mu">(opcional)</span></label><textarea id="desc-rule" rows="3" maxlength="300" placeholder="Ej. Una pantalla a la vez">${esc(description.rule)}</textarea>
-  <label for="desc-download">Enlace de descarga <span class="mu">(opcional)</span></label><input id="desc-download" type="url" maxlength="2048" value="${esc(p.downloadUrl||'')}" placeholder="https://…">
-  </fieldset></section></div><div class="bar2 editor-actions"><p id="product-save-error" class="product-save-error" role="alert" hidden></p><button type="button" class="ok" onclick="admGuardar()">Guardar producto</button><button type="button" onclick="admList()">Cancelar</button></div></div>`,'big adm');
+  <label for="desc-benefits">Beneficios</label><textarea id="desc-benefits" rows="2" maxlength="160" aria-describedby="desc-benefits-help" placeholder="4K Ultra HD&#10;Sin anuncios">${esc(productDescriptionBenefits(p).join('\n'))}</textarea>
+  <small id="desc-benefits-help" class="mu">Hasta dos, uno por línea.</small>
+  <label for="desc-warranty">Garantía</label><input id="desc-warranty" maxlength="70" value="${esc(description.warranty||'')}" placeholder="Ej. 30 días de reemplazo">
+  <label for="desc-rule">Condiciones</label><textarea id="desc-rule" rows="2" maxlength="300" placeholder="Ej. Una pantalla a la vez">${esc(description.rule)}</textarea>
+  <label for="desc-download">Enlace de descarga público</label><input id="desc-download" type="url" maxlength="2048" value="${esc(p.downloadUrl||'')}" placeholder="https://…">
+  </fieldset></details></div><div class="bar2 editor-actions"><p id="product-save-error" class="product-save-error" role="alert" hidden></p><button type="button" class="ok" onclick="admGuardar()">Guardar</button><button type="button" onclick="admList()">Cancelar</button></div></div>`,'big adm');
   if(ADM.img)$('#pv').src=ADM.img;
   admCatSel(productSubcategories(p));
   admTypeFields();
+  updateUsdtPrice();
   updatePlanEditor();
 }
 function productEditorError(message,field){
@@ -1433,8 +1558,8 @@ async function admGuardarDraft(){if(publishing)return;
   const type=v('pt'),byPlayerId=type==='playerId',t=byPlayerId?'':type,askExtra=!type&&$('#pxon').checked,xl=v('pxl').trim();
   if(askExtra&&!xl)return productEditorError('Escribe qué dato quieres pedir al cliente.','#pxl');
   const durationInput=$('#access-amount'),amount=durationInput.valueAsNumber,unit=v('access-unit');
-  const hasDuration=durationInput.value!=='';
-  if(!durationInput.checkValidity()||(hasDuration&&(!Number.isSafeInteger(amount)||!Object.hasOwn(ACCESS_UNITS,unit)))){
+  const hasDuration=!plans.length&&durationInput.value!=='';
+  if(!plans.length&&(!durationInput.checkValidity()||(hasDuration&&(!Number.isSafeInteger(amount)||!Object.hasOwn(ACCESS_UNITS,unit))))){
     return productEditorError('Escribe una duración válida en días, meses o años.','#access-amount');
   }
   const downloadValue=v('desc-download').trim();
@@ -1473,7 +1598,8 @@ async function admGuardarDraft(){if(publishing)return;
   if(downloadUrl)o.downloadLabel='Descargar';
   else delete o.downloadLabel;
   if(t)o.t=t;
-  if(hasDuration)o.accessDuration={amount,unit};
+  if(plans.length)o.accessDuration=plans[0].duration;
+  else if(hasDuration)o.accessDuration={amount,unit};
   delete o.cardBenefit;
   const snap=[JSON.stringify(P),JSON.stringify(CATS),JSON.stringify(SUBS)];
   if(members.length)SUBS[c]=[...new Set([...(SUBS[c]||[]),...members])];
@@ -1586,11 +1712,12 @@ const openCatalogCategories=new Set();
 function admCats(){
   ADM.tab='cat';
   const cs=CATS.filter(c=>c[0]!='all');
-  modal(`<h2 class="adm-cat-title">${admCategoryIcon()}Categorías y subcategorías</h2>
-  <fieldset class="category-create"><legend>Nueva categoría</legend>
+  modal(`<h2>Categorías</h2>
+  <details class="new-category"><summary>+ Nueva categoría</summary>
+  <fieldset class="category-create" aria-label="Nueva categoría">
   <label for="nc">Nombre</label><input id="nc" maxlength="30" placeholder="Ej: Música">
   ${admEmojiSelect('ncemoji')}
-  <div class="bar2"><button class="pri" onclick="admCatAdd()">Agregar categoría</button></div></fieldset>
+  <div class="bar2"><button class="pri" onclick="admCatAdd()">Agregar categoría</button></div></fieldset></details>
   ${cs.map(entry=>{
     const [c,,emoji,iconKey=c]=entry,i=CATS.indexOf(entry),subs=admSubs(c);
     const products=P.filter(p=>productPlacements(p).some(item=>item.category===c)), hidden=catalogHidden(c);
@@ -1832,7 +1959,39 @@ async function publishCatalogReset(){
 }
 
 /* ===== EDITOR DE LA WEB: textos, ajustes, colores y textos legales ===== */
-const REG=[["k1", "Cabecera", "Ken Store"], ["k2", "Sellos de confianza", "Compra Segura"], ["k3", "Sellos de confianza", "Entrega por WhatsApp"], ["k4", "Sellos de confianza", "Garantía Total"], ["k5", "Portada", "Tu mundo *digital*\nal instante"], ["k6", "Bloque de confianza", "Compra fácil,\nentrega rápida"], ["k7", "Portada", "digital"], ["k8", "Portada", "Streaming, recargas de juegos, cursos y más. Pagas fácil y recibes tu acceso por WhatsApp."], ["k9", "Portada", "Ver catálogo →"], ["k10", "Portada", "Grupo de WhatsApp"], ["k11", "Catálogo", "Catálogo"], ["k12", "Cómo comprar", "¿Cómo comprar?"], ["k13", "Cómo comprar", "Elige"], ["k14", "Cómo comprar", "Escoge tu producto del catálogo."], ["k15", "Cómo comprar", "Ingresa"], ["k16", "Cómo comprar", "Inicia sesión o regístrate en un paso."], ["k17", "Cómo comprar", "Coordina"], ["k18", "Cómo comprar", "Envía el pedido y coordina el pago por WhatsApp."], ["k19", "Cómo comprar", "Recibe"], ["k20", "Cómo comprar", "Te entregamos tu acceso por WhatsApp."], ["k21", "Bloque de confianza", "En Ken Store eliges tu producto, completas tus datos y envías el pedido detallado por WhatsApp. Allí coordinamos el pago y la entrega."], ["k22", "Bloque de confianza", "Atención por WhatsApp"], ["k23", "Bloque de confianza", "Pedido directo por WhatsApp"], ["k24", "Bloque de confianza", "Soporte con tu N.º de orden"], ["k25", "Preguntas frecuentes", "Preguntas frecuentes"], ["k26", "Preguntas frecuentes", "¿Cómo recibo mi producto?"], ["k27", "Preguntas frecuentes", "Cuando verificamos tu pago, te enviamos tus accesos o tu recarga por WhatsApp al número que indicaste."], ["k28", "Preguntas frecuentes", "¿Qué métodos de pago aceptan?"], ["k29", "Preguntas frecuentes", "Al tocar Continuar, WhatsApp abrirá tu pedido completo. Allí coordinamos el método de pago y la entrega."], ["k30", "Preguntas frecuentes", "¿Qué hago si mi acceso falla?"], ["k31", "Preguntas frecuentes", "Escríbenos por el botón de soporte en Mis Compras con tu N.º de orden y lo revisamos. Consulta también los Términos y garantía."], ["k32", "Preguntas frecuentes", "¿Necesito una cuenta para comprar?"], ["k33", "Preguntas frecuentes", "Sí, para guardar tu historial de compras y enviarte tus accesos de forma segura. Registrarte toma un minuto."], ["k34", "Banner final", "¿Listo para tu próximo acceso?"], ["k35", "Banner final", "Elige tu producto y recíbelo por WhatsApp."], ["k36", "Banner final", "Ver catálogo →"], ["k37", "Pie de página", "Ken Store"], ["k38", "Pie de página", "📖 Libro de Reclamaciones"], ["k39", "Pie de página", "Términos y garantía"], ["k40", "Pie de página", "Política de privacidad"], ["k41", "Pie de página", "© Ken Store · Todos los derechos reservados"]];
+const REG=[
+  ["k1","Cabecera","Ken Store"],
+  ["k2","Sellos de confianza","Compra segura"],
+  ["k3","Sellos de confianza","Entrega rápida"],
+  ["k4","Sellos de confianza","Garantía total"],
+  ["k5","Portada","Tu mundo *digital*\nAl mejor precio"],
+  ["k7","Portada","digital"],
+  ["k8","Portada","Streaming, juegos, IA y más. Recibe tu acceso por WhatsApp de forma rápida y segura."],
+  ["k9","Portada","Ver catálogo →"],
+  ["k10","Portada","Grupo de WhatsApp"],
+  ["k11","Catálogo","Catálogo"],
+  ["k12","Cómo comprar","¿Cómo comprar?"],
+  ["k13","Cómo comprar","Elige"],
+  ["k14","Cómo comprar","Selecciona tu producto."],
+  ["k17","Cómo comprar","Paga"],
+  ["k18","Cómo comprar","Coordina el pago por WhatsApp."],
+  ["k19","Cómo comprar","Recibe"],
+  ["k20","Cómo comprar","Tu acceso llega al chat."],
+  ["k25","Preguntas frecuentes","Preguntas frecuentes"],
+  ["k26","Preguntas frecuentes","¿Cómo recibo mi pedido?"],
+  ["k27","Preguntas frecuentes","Después de verificar tu pago, te enviamos el acceso o confirmamos tu recarga por WhatsApp."],
+  ["k28","Preguntas frecuentes","¿Cómo puedo pagar?"],
+  ["k29","Preguntas frecuentes","Envía el pedido por WhatsApp. Allí coordinamos el método de pago y recibimos tu comprobante."],
+  ["k30","Preguntas frecuentes","¿Qué hago si tengo un problema?"],
+  ["k31","Preguntas frecuentes","Escríbenos por WhatsApp con tu número de pedido para que podamos revisarlo."],
+  ["k32","Preguntas frecuentes","¿Necesito crear una cuenta?"],
+  ["k33","Preguntas frecuentes","No. Puedes comprar como invitado. Inicia sesión si quieres consultar tu historial de compras."],
+  ["k37","Pie de página","Ken Store"],
+  ["k38","Pie de página","Reclamos"],
+  ["k39","Pie de página","Términos"],
+  ["k40","Pie de página","Privacidad"],
+  ["k41","Pie de página","© Ken Store"]
+];
 let SITE=DB.get('site',{});SITE.t=SITE.t||{};SITE.cfg=SITE.cfg||{};SITE.col=SITE.col||{};
 const GR=[...new Set(REG.map(r=>r[1]))];
 async function siteSave(){
@@ -1843,25 +2002,41 @@ async function siteSave(){
   toast('Cambios publicados');return true;
 }
 function admTextos(i){i=+i||0;const L=REG.filter(r=>r[1]==GR[i]);
-  modal(`<h2>✏️ Textos de la web</h2><label for="tg">Sección</label><select id="tg" onchange="admTextos(this.selectedIndex)">${GR.map((x,j)=>`<option${j==i?' selected':''}>${esc(x)}</option>`).join('')}</select>
+  modal(`<h2>Textos de la web</h2><label for="tg">Sección</label><select id="tg" onchange="admTextos(this.selectedIndex)">${GR.map((x,j)=>`<option${j==i?' selected':''}>${esc(x)}</option>`).join('')}</select>
   <p class="mu" style="font-size:.78rem;margin-top:6px">Vacío = texto original. Usa *palabra* para resaltarla y Enter para saltar de línea.</p>
   ${L.map(r=>`<label for="tx_${r[0]}">${esc(r[2].replace(/\n/g,' ').slice(0,60))}</label><textarea id="tx_${r[0]}" rows="${r[2].length>70?3:1}" placeholder="${esc(r[2])}">${esc(SITE.t[r[0]]||'')}</textarea>`).join('')}
   <div class="bar2"><button class="ok" style="flex:1" onclick="admTxtSave(${i})">Guardar sección</button><button style="flex:1" onclick="admTxtReset(${i})">Restablecer</button></div>`);}
 function admTxtSave(i){if(publishing)return;REG.filter(r=>r[1]==GR[i]).forEach(r=>{const t=v('tx_'+r[0]).trim();if(t&&t!==r[2])SITE.t[r[0]]=t;else delete SITE.t[r[0]]});siteSave()}
 async function admTxtReset(i){if(publishing)return;REG.filter(r=>r[1]==GR[i]).forEach(r=>delete SITE.t[r[0]]);if(await siteSave())admTextos(i)}
-const MENU=[
-  ['General',[['res','📊','Resumen','admRes()']]],
-  ['Catálogo',[['prod','📦','Productos','admList()'],['catalog-order','↕️','Orden del catálogo','admCatalogOrder()'],['promotions','🏷️','Descuentos programados','admPromotions()'],['history','🕘','Historial de productos','admProductHistory()'],['cat','🗂️','Categorías','admCats()'],['taxonomy-order','↕️','Orden de categorías','admTaxonomyOrder()']]],
-  ['Ventas',[['orders','🧾','Pedidos','admOrders()'],['delivery','📦','Bandeja de entregas','admDelivery()'],['renewals','📅','Vencen pronto','admRenewals()'],['claims','📖','Reclamos','admClaims()'],['pay','💳','Pagos y contacto',"admCfg('pay')"]]],
-  ['Contenido de la tienda',[['txt','✏️','Textos','admTextos()'],['sec','🧩','Secciones y avisos','admSec()'],['look','🎨','Apariencia',"admCfg('look')"]]],
-  ['Administración',[['emp','🏢','Empresa',"admCfg('emp')"],['leg','📜','Textos legales','admLegal()'],['seg','🔐','Seguridad','admSeg()'],['bak','💾','Respaldo','admIO()'],['out','🚪','Salir','admExit()']]]
-];
-const NAV=()=>`<nav id="admin-navigation" class="nv" aria-label="Secciones de administración">${MENU.map(([g,it])=>`<h4>${g}</h4>`+it.map(([id,ic,l,f])=>`<button class="${ADM.tab===id?'on':''}"${ADM.tab===id?' aria-current="page"':''} onclick="ADM.tab='${id}';${f}"><span class="admin-nav-icon" aria-hidden="true">${ic}</span> <span>${l}</span></button>`).join('')+(g==='General'?`<button type="button" id="maint-toggle" aria-pressed="${Boolean(SITE.maint)}" class="${SITE.maint?'on':''}" onclick="admMaintenance()">Mantenimiento · ${SITE.maint?'ON':'OFF'}</button>`:'')).join('')}</nav>`;
+const ADMIN_SECTIONS={
+  res:[['res','Resumen','admRes()']],
+  prod:[['prod','Productos','admList()'],['catalog-order','Orden','admCatalogOrder()'],['promotions','Descuentos','admPromotions()'],['history','Historial','admProductHistory()']],
+  cat:[['cat','Categorías','admCats()'],['taxonomy-order','Orden','admTaxonomyOrder()']],
+  orders:[['orders','Pedidos','admOrders()'],['delivery','Entregas','admDelivery()'],['renewals','Vencimientos','admRenewals()'],['claims','Reclamos','admClaims()']],
+  settings:[['settings','Configuración','admSettings()'],['pay','WhatsApp',"admCfg('pay')"],['look','Apariencia',"admCfg('look')"],['txt','Textos','admTextos()'],['sec','Secciones y avisos','admSec()'],['emp','Empresa',"admCfg('emp')"],['leg','Textos legales','admLegal()'],['bak','Respaldo','admIO()'],['seg','Mi cuenta','admSeg()']]
+};
+function adminSection(){
+  if(ADM.tab==='form')return 'prod';
+  return Object.keys(ADMIN_SECTIONS).find(key=>ADMIN_SECTIONS[key].some(([id])=>id===ADM.tab));
+}
+function adminNavButton([id,label,action],current){
+  return `<button type="button" data-page="${id}"${id===current?' class="on" aria-current="page"':''} onclick="ADM.tab='${id}';${action}">${label}</button>`;
+}
+function NAV(){
+  return `<nav id="admin-navigation" class="nv" aria-label="Menú principal">${Object.values(ADMIN_SECTIONS).map(([first])=>adminNavButton(first,adminSection())).join('')}</nav>`;
+}
+function adminSubnav(){
+  const section=adminSection();
+  if(!section||section==='res'||ADM.tab==='form')return '';
+  if(section==='settings')return ADM.tab==='settings'?'':'<button type="button" class="settings-back" onclick="admSettings()">‹ Configuración</button>';
+  const items=ADMIN_SECTIONS[section].filter(([id])=>id!==ADM.tab);
+  return items.length?`<nav class="admin-tabs" aria-label="Más opciones de ${ADMIN_SECTIONS[section][0][1]}">${items.map(entry=>adminNavButton(entry,ADM.tab)).join('')}</nav>`:'';
+}
 function MOBILE_DOCK(){
-  const tab=ADM.tab||'';
-  const productActive=['prod','form'].includes(tab);
-  const categoryActive=['cat','taxonomy-order'].includes(tab);
-  const settingsActive=['settings','pay','look','emp','leg','seg','bak','txt','sec'].includes(tab);
+  const section=adminSection();
+  const productActive=section==='prod'||ADM.tab==='form';
+  const categoryActive=section==='cat';
+  const settingsActive=section==='settings';
   return `<nav class="admin-mobile-dock" aria-label="Navegación rápida">
     <button type="button"${productActive?' aria-current="page"':''} onclick="admList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Productos</span></button>
     <button type="button"${categoryActive?' aria-current="page"':''} onclick="admCats()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/><circle cx="18" cy="16" r="3"/></svg><span>Categorías</span></button>
@@ -1870,17 +2045,15 @@ function MOBILE_DOCK(){
 }
 function admSettings(){
   ADM.tab='settings';
-  modal(`<div class="admin-heading"><h2>Configuración</h2></div>
-  <div class="admin-settings-grid">
-    <button type="button" onclick="ADM.tab='look';admCfg('look')">Apariencia</button>
-    <button type="button" onclick="ADM.tab='pay';admCfg('pay')">Pagos y contacto</button>
-    <button type="button" onclick="ADM.tab='emp';admCfg('emp')">Datos de empresa</button>
-    <button type="button" onclick="ADM.tab='txt';admTextos()">Textos de la tienda</button>
-    <button type="button" onclick="ADM.tab='leg';admLegal()">Textos legales</button>
-    <button type="button" onclick="ADM.tab='sec';admSec()">Secciones y avisos</button>
-    <button type="button" onclick="ADM.tab='seg';admSeg()">Seguridad</button>
-    <button type="button" onclick="ADM.tab='bak';admIO()">Respaldo</button>
-  </div>`);
+  const items=ADMIN_SECTIONS.settings.slice(1);
+  const buttons=list=>list.map(item=>adminNavButton(item)).join('');
+  modal(`<h2>Configuración</h2>
+    <details class="admin-settings-group"><summary>Tienda <span class="mu">4 opciones</span></summary><div class="admin-settings-grid">${buttons(items.slice(0,4))}</div></details>
+    <details class="admin-settings-group"><summary>Administración <span class="mu">4 opciones</span></summary><div class="admin-settings-grid">${buttons(items.slice(4))}
+      <button type="button" id="admin-install"></button>
+    </div></details>`);
+  const install=$('#admin-install');
+  install.replaceWith(adminInstallButton);
 }
 async function admMaintenance(){if(publishing)return;
   const previous=SITE,active=!SITE.maint;
@@ -1888,11 +2061,14 @@ async function admMaintenance(){if(publishing)return;
   SITE={...SITE,maint:active?message:'',maintMessage:message};
   if(!await siteSave()){SITE=previous;return}
   const button=$('#maint-toggle');
+  if(!button)return;
   button.setAttribute('aria-pressed',String(active));
   button.classList.toggle('on',active);
-  button.textContent='Mantenimiento · '+(active?'ON':'OFF');
+  button.textContent='Mantenimiento · '+(active?'Activo':'Inactivo');
+  const copy=$('#maintenance-copy');
+  if(copy)copy.textContent=active?'La tienda está pausada para los clientes.':'La tienda está visible para los clientes.';
 }
-const SEC=[['hero','Portada principal'],['seals','Sellos de confianza'],['steps','Cómo comprar'],['trust','Bloque de confianza'],['faq','Preguntas frecuentes'],['band','Banner final'],['gp','Botón del grupo de WhatsApp']];
+const SEC=[['hero','Portada principal'],['seals','Sellos de confianza'],['steps','Cómo comprar'],['faq','Preguntas frecuentes'],['gp','Botón del grupo de WhatsApp']];
 const orderStates={
   pendiente:'Pendiente de verificación',aceptado:'Aceptado',en_proceso:'En preparación',
   entregado:'Entregado',rechazado:'Rechazado'
@@ -2009,50 +2185,6 @@ async function admDelivery(){
         <button type="submit" value="deliver" class="pri">Marcar como entregado</button></form>`;
       }).join('')||'<p>No hay pedidos por entregar.</p>'}`);
   }catch{if(view.isConnected)view.textContent='No se pudieron cargar las entregas.'}
-}
-function updateMargin(form){
-  const price=form.elements.sale.valueAsNumber;
-  const cost=form.elements.cost.valueAsNumber;
-  const rate=form.elements.fee_percent.valueAsNumber;
-  const fixed=form.elements.fixed_fee.valueAsNumber;
-  const result=form.querySelector('output');
-  if(![price,cost,rate,fixed].every(Number.isFinite)||!form.checkValidity()){result.textContent='Completa los importes para calcular el margen.';return}
-  const margin=price-cost-Math.round(price*rate)/100-fixed;
-  const soles=new Intl.NumberFormat('es-PE',{style:'currency',currency:'PEN'});
-  result.textContent='Margen estimado: '+soles.format(margin)+(price>0?' · '+(100*margin/price).toFixed(1)+' %':'');
-}
-async function admMargin(id){
-  const product=prod(id);
-  if(!product)return;
-  modal('<h2>Margen por producto</h2><p id="margin-loading">Cargando costos…</p>');
-  const loading=$('#margin-loading');
-  try{
-    const row=await kenResult(adminClient.from('ken_product_costs').select('*').eq('product_id',id).maybeSingle());
-    if(!loading.isConnected)return;
-    const promo=product.promotion,now=Date.now();
-    const sale=promo&&now>=Date.parse(promo.start)&&now<Date.parse(promo.end)?promo.price:product.p;
-    modal(`<h2>Margen por producto</h2><p>${esc(product.n)} · Datos privados</p>
-      <form id="margin-form" data-product="${id}" oninput="updateMargin(this)" onsubmit="saveMargin(event,this)">
-        <label>Precio de venta para calcular (S/)<input name="sale" type="number" min="0" step=".01" required value="${sale}"></label>
-        <label>Costo del acceso (S/)<input name="cost" type="number" min="0" max="9999999999.99" step=".01" required value="${row?.cost??''}"></label>
-        <label>Comisión (%)<input name="fee_percent" type="number" min="0" max="100" step=".01" required value="${row?.fee_percent??0}"></label>
-        <label>Comisión fija (S/)<input name="fixed_fee" type="number" min="0" max="9999999999.99" step=".01" required value="${row?.fixed_fee??0}"></label>
-        <p><output aria-live="polite"></output></p><div class="bar2"><button class="pri">Guardar costos</button><button type="button" onclick="admList()">Volver a productos</button></div>
-      </form>`);
-    updateMargin($('#margin-form'));
-  }catch{if(loading.isConnected)loading.textContent='No se pudieron cargar los costos.'}
-}
-async function saveMargin(event,form){
-  event.preventDefault();
-  const button=form.querySelector('button');
-  if(button.disabled)return;
-  button.disabled=true;
-  const amount=name=>form.elements[name].valueAsNumber;
-  try{
-    await kenResult(adminClient.from('ken_product_costs').upsert({product_id:Number(form.dataset.product),cost:amount('cost'),fee_percent:amount('fee_percent'),fixed_fee:amount('fixed_fee')}));
-    toast('Costos guardados');
-  }catch{toast('No se pudieron guardar los costos.')}
-  finally{button.disabled=false}
 }
 let historyBefore;
 async function admProductHistory(more=false){
@@ -2345,19 +2477,29 @@ async function loadSalesSummary(view){
     </div>`;
   }catch{if(view.isConnected)view.textContent='No se pudo cargar el resumen de ventas.'}
 }
-function admRes(){ADM.tab='res';const ag=P.filter(p=>p.st===0).length,hid=(SITE.hide||[]).length;
+function admRes(){
+  ADM.tab='res';
+  const count=state=>P.filter(p=>adminProductState(p)===state).length;
   modal(`<div class="adm-summary"><h2>Resumen</h2><div id="sales-summary">Cargando ventas…</div>
   ${catalogVersion?'':'<p class="mu">Publica el catálogo para que los clientes puedan registrar pedidos.</p><button class="pri" onclick="admPublishFirst()">Publicar catálogo</button>'}
-  <h3>Catálogo</h3><div class="stat adm-summary-catalog"><div><b>${P.length}</b><span>Productos</span></div><div><b>${ag}</b><span>Agotados</span></div><div><b>${CATS.length-1}</b><span>Categorías</span></div><div><b>${Object.keys(SITE.t).length}</b><span>Textos editados</span></div><div><b>${hid}</b><span>Secciones ocultas</span></div></div>
-  <div class="bar2 adm-summary-actions"><button class="pri" onclick="admForm()">Nuevo producto</button><button onclick="admOrders('pendiente')">Pedidos pendientes</button><button onclick="admCats()">Editar categorías</button><a class="btn" href="${esc(CFG.CATALOGO)}">Ver tienda</a></div></div>`);loadSalesSummary($('#sales-summary'))}
+  <h3>Catálogo</h3><div class="adm-summary-metrics adm-summary-tasks">
+    ${[['in','Con stock'],['out','Agotados'],['paused','Pausados']].map(([key,label])=>`<button type="button" onclick="ADM.productFilters={stock:'${key}'};admList()"><strong>${count(key)}</strong><span class="summary-card-label">${label}</span></button>`).join('')}
+  </div>
+  <div class="bar2 adm-summary-actions"><button class="pri" onclick="admForm()">Nuevo producto</button><button onclick="admOrders()">Ver pedidos</button></div></div>`);
+  loadSalesSummary($('#sales-summary'));
+}
 function admSec(){const h=SITE.hide||[],a=SITE.ann||{};
-  modal(`<h2>🧩 Secciones y avisos</h2><label>Secciones visibles</label>${SEC.map(([k,l])=>`<label style="font-weight:400"><input type="checkbox" id="h_${k}"${h.includes(k)?'':' checked'}>${l}</label>`).join('')}
-  <label for="a_t">Barra de anuncio superior (vacío = sin barra)</label><input id="a_t" value="${esc(a.t||'')}" placeholder="🔥 Promo de la semana…"><label for="a_c">Color de la barra</label><input id="a_c" type="color" value="${a.c||'#1c1c1c'}">
-  <label for="m_t">Mensaje de mantenimiento</label><textarea id="m_t" rows="2" placeholder="Volvemos pronto.">${esc(SITE.maint||SITE.maintMessage||'')}</textarea>
+  modal(`<h2>Secciones y avisos</h2><label>Secciones visibles</label>${SEC.map(([k,l])=>`<label style="font-weight:400"><input type="checkbox" id="h_${k}"${h.includes(k)?'':' checked'}>${l}</label>`).join('')}
+  <label for="a_t">Anuncio superior</label><input id="a_t" value="${esc(a.t||'')}" placeholder="Promo de la semana…"><label for="a_c">Color de la barra</label><input id="a_c" type="color" value="${a.c||'#1c1c1c'}">
+  <div class="maintenance-setting"><div><strong>Mantenimiento</strong><small id="maintenance-copy">${SITE.maint?'La tienda está pausada para los clientes.':'La tienda está visible para los clientes.'}</small></div><button type="button" id="maint-toggle" aria-pressed="${Boolean(SITE.maint)}" onclick="admMaintenance()">${SITE.maint?'Activo':'Inactivo'}</button></div>
+  <label for="m_t">Mensaje que verán durante el mantenimiento</label><textarea id="m_t" rows="2" placeholder="Volvemos pronto.">${esc(SITE.maint||SITE.maintMessage||'')}</textarea>
   <div class="bar2"><button class="ok" style="flex:1" onclick="admSecSave()">Guardar</button></div>`)}
-function admSecSave(){if(publishing)return;SITE.hide=SEC.map(s=>s[0]).filter(k=>!$('#h_'+k).checked);SITE.ann={t:v('a_t').trim(),c:v('a_c')};SITE.maintMessage=v('m_t').trim()||'Volvemos pronto.';if(SITE.maint)SITE.maint=SITE.maintMessage;siteSave()}
-const CF={pay:['💳 Pagos y contacto',[['WA','WhatsApp de pedidos (con código de país, sin +)'],['GROUP','Enlace del grupo de WhatsApp'],['TITULAR','Titular de la cuenta de pago'],['YAPE','Yape / Plin']],'QR','QR de pago',0],
-  look:['🎨 Apariencia',[['@title','Título de la pestaña del navegador']],'LOGO','Logo',1],emp:['🏢 Empresa',[['RAZON','Razón social'],['RUC','RUC']],0,0,0]};
+function admSecSave(){if(publishing)return;const sections=SEC.map(([id])=>id);SITE.hide=[...(SITE.hide||[]).filter(id=>!sections.includes(id)),...sections.filter(id=>!$('#h_'+id).checked)];SITE.ann={t:v('a_t').trim(),c:v('a_c')};SITE.maintMessage=v('m_t').trim()||'Volvemos pronto.';if(SITE.maint)SITE.maint=SITE.maintMessage;siteSave()}
+const CF={
+  pay:['WhatsApp',[['WA','Número de pedidos con código de país'],['GROUP','Enlace del grupo']],null,null,false],
+  look:['Apariencia',[['@title','Título de la pestaña']],'LOGO','Logo',true],
+  emp:['Empresa',[['RAZON','Nombre del negocio en el Libro de Reclamaciones']],null,null,false]
+};
 function admUp(n,el){prepareStoreImage(el,$('#pv_'+n),'contain',n)}
 function admCfg(g){const [t,fl,up,ul,col]=CF[g],c=SITE.cfg,k=SITE.col;ADM.up={};
   modal(`<h2>${t}</h2><p class="mu" style="font-size:.78rem">Vacío = usa el valor original del catálogo.</p>${fl.map(([x,l])=>`<label for="c_${x}">${l}</label><input id="c_${x}" value="${esc(x=='@title'?SITE.title:c[x])||''}">`).join('')}
@@ -2370,7 +2512,7 @@ async function admCfgSave(g){
   if(input?.hasAttribute('aria-busy'))return toast('Espera a que termine el procesamiento de la imagen.');
   if(input){
     try{
-      const url=await uploadStoreImage(input,up==='QR'?'qr':'logo');
+      const url=await uploadStoreImage(input,'logo');
       if(!input.isConnected)return;
       if(url){ADM.up[up]=url;clearImagePreview();$('#pv_'+up).src=url}
     }catch(error){return toast('No se pudo subir la imagen. Intenta guardar otra vez.')}
@@ -2380,24 +2522,28 @@ async function admCfgSave(g){
   if(up&&ADM.up[up])SITE.cfg[up]=ADM.up[up];if(col)[['ac','#b3261e'],['ac2','#8f1e18']].forEach(([x,d])=>{const s=v('k_'+x);if(s&&s!=d)SITE.col[x]=s;else delete SITE.col[x]});siteSave()}
 async function admCfgReset(g){if(publishing||$('#site-image')?.hasAttribute('aria-busy'))return;const [t,fl,up,ul,col]=CF[g];fl.forEach(([x])=>{if(x=='@title')SITE.title='';else delete SITE.cfg[x]});if(up)delete SITE.cfg[up];if(col)SITE.col={};if(await siteSave())admCfg(g)}
 async function admSeg(){
-  modal('<h2>🔐 Seguridad</h2><p id="admin-account" class="mu">Consultando cuenta…</p>');
+  modal('<h2>Mi cuenta</h2><p id="admin-account" class="mu">Consultando cuenta…</p><button type="button" class="account-exit" onclick="admExit()">Cerrar sesión</button>');
   const account=$('#admin-account');
   try{
     const {user}=await kenResult(adminClient.auth.getUser());
     account.textContent='Cuenta de administrador · '+user.email;
   }catch(e){account.textContent='No se pudo verificar la cuenta.'}
 }
-function admLegal(){modal(`<h2>📜 Textos legales</h2><p class="mu" style="font-size:.78rem">Vacío = texto original. Deja una línea en blanco entre párrafos y empieza una línea con <code># </code> para un subtítulo.</p>
+function admLegal(){modal(`<h2>Textos legales</h2><p class="mu" style="font-size:.78rem">Vacío = texto original. Deja una línea en blanco entre párrafos y empieza una línea con <code># </code> para un subtítulo.</p>
   <label for="lt">Términos y garantía</label><textarea id="lt" rows="9">${esc(SITE.terms||'')}</textarea>
   <label for="lp">Política de privacidad</label><textarea id="lp" rows="9">${esc(SITE.priv||'')}</textarea>
   <div class="bar2"><button class="ok" style="flex:1" onclick="if(!publishing){SITE.terms=v('lt').trim();SITE.priv=v('lp').trim();siteSave()}">Guardar textos</button></div>`)}
 
 function toggleAdminMenu(button){
-  const expanded=button.closest('.lay').classList.toggle('nav-open');
+  const expanded=$('.lay').classList.toggle('nav-open');
+  if(expanded)window.scrollTo(0,0);
   button.setAttribute('aria-expanded',String(expanded));
 }
 let adminInstallPrompt;
-const adminInstallButton=$('#admin-install');
+const adminInstallButton=document.createElement('button');
+adminInstallButton.id='admin-install';
+adminInstallButton.type='button';
+adminInstallButton.textContent='Instalar app';
 adminInstallButton.hidden=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 window.addEventListener('beforeinstallprompt',event=>{
   event.preventDefault();
