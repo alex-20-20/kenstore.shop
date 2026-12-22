@@ -1307,6 +1307,19 @@ a[href="#catalogo"][data-ed]:active .catalog-cta-arrow{transform:translateX(4px)
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <!-- vercel-web-analytics -->
+<style>
+/* Decoración navideña local: ligera, sin cubrir contenido. */
+.holiday-lights{position:absolute;z-index:4;left:12px;right:12px;bottom:-5px;height:9px;pointer-events:none;background-image:radial-gradient(circle at 9px 5px,#ec2434 0 3px,transparent 3.5px),radial-gradient(circle at 27px 5px,#f3c85b 0 3px,transparent 3.5px),linear-gradient(#b89a61,#b89a61);background-size:36px 9px,36px 9px,100% 1px;background-position:0 0,0 0,0 2px;background-repeat:repeat-x,no-repeat,no-repeat;filter:drop-shadow(0 1px 2px #e524343d)}
+.holiday-snow{position:fixed;z-index:1000;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(2px 2px at 22px 28px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 86px 72px,#d6e8ff 98%,transparent),radial-gradient(2px 2px at 143px 18px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 55px 126px,#fff 98%,transparent);background-size:180px 180px;animation:ken-holiday-snow 24s linear infinite}
+@keyframes ken-holiday-snow{to{background-position:0 180px}}
+.holiday-music{position:relative;z-index:5;right:auto;bottom:auto;display:grid;place-items:center;flex:none;width:34px;height:34px;min-height:34px;padding:7px;border:1px solid #d6b766;border-radius:50%;background:#181515;color:#fff;font:600 .72rem/1.1 system-ui,sans-serif;box-shadow:0 3px 10px #0002;cursor:pointer}
+.holiday-music svg{width:16px;height:16px;fill:none;stroke:#f2c54b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.holiday-music[aria-pressed="true"]{border-color:#e12331;background:#9f1019}
+.holiday-music .sound-on{display:none}.holiday-music[aria-pressed="true"] .sound-on{display:block}.holiday-music[aria-pressed="true"] .sound-off{display:none}
+.holiday-music span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){.holiday-snow{opacity:.17}.holiday-music{width:32px;height:32px;min-height:32px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.holiday-snow{animation:none}}
+</style>
 </head>
 <body id="store-top">
 <dialog id="maintenance-notice" aria-labelledby="maintenance-title">
@@ -1329,9 +1342,13 @@ a[href="#catalogo"][data-ed]:active .catalog-cta-arrow{transform:translateX(4px)
     <button id="site-menu-logout" type="button" hidden>Cerrar sesión</button>
   </dialog>
   <div id="nav"></div>
+  <button class="holiday-music" id="holiday-music" type="button" aria-label="Desactivar música navideña" aria-pressed="true" title="Música navideña suave, volumen bajo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z"/><path class="sound-on" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/></svg><span>Desactivar música</span>
+  </button>
   <div id="um" role="menu"></div>
+  <span class="holiday-lights" aria-hidden="true"></span>
 </header>
-
+<div class="holiday-snow" aria-hidden="true"></div>
 <div class="store-intro">
 <div class="store-front-stage">
 <section class="hero" id="inicio">
@@ -3089,6 +3106,46 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
 #inicio button.dragon>.dr{animation:none!important}
 @media(prefers-reduced-motion:reduce){#inicio button.dragon>.dragon-wing{animation:none!important}}
 </style>
+<script>
+(()=>{
+ const button=document.getElementById('holiday-music');
+ if(!button)return;
+ let ctx=null,master=null,timer=null,step=0,resumePending=false,enabled=true;
+ const melody=[784,659,587,659,784,784,784,659,659,659,784,880,988,880,784,659];
+ function chime(freq,at,duration=.42,volume=.10){
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(freq,at);
+  const partial=ctx.createOscillator(),pg=ctx.createGain();
+  partial.type='sine';partial.frequency.setValueAtTime(freq*2.01,at);
+  gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(volume,at+.018);gain.gain.exponentialRampToValueAtTime(.0001,at+duration);
+  pg.gain.setValueAtTime(.0001,at);pg.gain.exponentialRampToValueAtTime(volume*.18,at+.014);pg.gain.exponentialRampToValueAtTime(.0001,at+duration*.65);
+  osc.connect(gain);gain.connect(master);partial.connect(pg);pg.connect(master);
+  osc.start(at);partial.start(at);osc.stop(at+duration+.03);partial.stop(at+duration+.03);
+ }
+ function startLoop(){
+  if(timer||!ctx||ctx.state!=='running'||!enabled)return;
+  const tick=()=>{const now=ctx.currentTime+.04;chime(melody[step%melody.length],now,step%4===0?.62:.42);if(step%4===0)chime([196,220,174,196][Math.floor(step/4)%4],now,.8,.045);step++};
+  tick();timer=window.setInterval(tick,560);
+ }
+ function attemptStart(){
+  if(!enabled)return;
+  if(!ctx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx=new Audio();master=ctx.createGain();master.gain.value=.045;master.connect(ctx.destination)}
+  if(ctx.state==='running'){startLoop();return}
+  if(resumePending)return;
+  resumePending=true;ctx.resume().then(()=>{resumePending=false;startLoop()}).catch(()=>{resumePending=false});
+ }
+ function pause(){
+  enabled=false;if(timer){clearInterval(timer);timer=null}
+  if(ctx&&ctx.state==='running')ctx.suspend();
+  button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Activar música navideña suave');button.querySelector('span').textContent='Activar música';
+ }
+ function play(){enabled=true;attemptStart();button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Desactivar música navideña');button.querySelector('span').textContent='Desactivar música'}
+ button.addEventListener('click',()=>enabled?pause():play());
+ document.addEventListener('pointerdown',()=>{if(enabled)attemptStart()},{capture:true});
+ document.addEventListener('keydown',()=>{if(enabled)attemptStart()},{capture:true});
+ attemptStart();
+})();
+</script>
 </body>
 </html>
 
