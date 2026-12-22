@@ -3110,9 +3110,9 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
 (()=>{
  const button=document.getElementById('holiday-music');
  if(!button)return;
- let ctx=null,master=null,timer=null,step=0,resumePending=false,enabled=true;
+ let ctx=null,master=null,timer=null,step=0,resumePending=false,enabled=true,hasStarted=false;
  const melody=[784,659,587,659,784,784,784,659,659,659,784,880,988,880,784,659];
- function chime(freq,at,duration=.42,volume=.10){
+ function chime(freq,at,duration=.42,volume=.20){
   const osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.type='sine';osc.frequency.setValueAtTime(freq,at);
   const partial=ctx.createOscillator(),pg=ctx.createGain();
@@ -3124,14 +3124,15 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
  }
  function startLoop(){
   if(timer||!ctx||ctx.state!=='running'||!enabled)return;
-  const tick=()=>{const now=ctx.currentTime+.04;chime(melody[step%melody.length],now,step%4===0?.62:.42);if(step%4===0)chime([196,220,174,196][Math.floor(step/4)%4],now,.8,.045);step++};
+  hasStarted=true;
+  const tick=()=>{const now=ctx.currentTime+.04;chime(melody[step%melody.length],now,step%4===0?.62:.42);if(step%4===0)chime([196,220,174,196][Math.floor(step/4)%4],now,.8,.07);step++};
   tick();timer=window.setInterval(tick,560);
  }
- function attemptStart(){
+ function attemptStart(fromGesture=false){
   if(!enabled)return;
-  if(!ctx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx=new Audio();master=ctx.createGain();master.gain.value=.045;master.connect(ctx.destination)}
-  if(ctx.state==='running'){startLoop();return}
-  if(resumePending)return;
+  if(!ctx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx=new Audio();master=ctx.createGain();master.gain.value=.14;master.connect(ctx.destination)}
+  if(ctx.state==='running'){hasStarted=true;startLoop();return}
+  if(!fromGesture||resumePending)return;
   resumePending=true;ctx.resume().then(()=>{resumePending=false;startLoop()}).catch(()=>{resumePending=false});
  }
  function pause(){
@@ -3139,11 +3140,17 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
   if(ctx&&ctx.state==='running')ctx.suspend();
   button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Activar música navideña suave');button.querySelector('span').textContent='Activar música';
  }
- function play(){enabled=true;attemptStart();button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Desactivar música navideña');button.querySelector('span').textContent='Desactivar música'}
- button.addEventListener('click',()=>enabled?pause():play());
- document.addEventListener('pointerdown',()=>{if(enabled)attemptStart()},{capture:true});
- document.addEventListener('keydown',()=>{if(enabled)attemptStart()},{capture:true});
- attemptStart();
+ function play(){enabled=true;attemptStart(true);button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Desactivar música navideña');button.querySelector('span').textContent='Desactivar música'}
+ button.addEventListener('click',()=>{
+  if(!enabled){play();return}
+  // Chrome may block autoplay. The first press on the speaker should unlock
+  // playback, not immediately toggle it off in the same click.
+  if(!hasStarted){attemptStart(true);return}
+  pause();
+ });
+ document.addEventListener('pointerdown',event=>{if(enabled&&!event.target.closest?.('#holiday-music'))attemptStart(true)},{capture:true});
+ document.addEventListener('keydown',event=>{if(enabled&&!event.target.closest?.('#holiday-music'))attemptStart(true)},{capture:true});
+ attemptStart(false);
 })();
 </script>
 </body>
