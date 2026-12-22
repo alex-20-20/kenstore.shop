@@ -3112,7 +3112,7 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
  if(!button)return;
  let ctx=null,master=null,timer=null,step=0,resumePending=false,enabled=true,hasStarted=false;
  const melody=[784,659,587,659,784,784,784,659,659,659,784,880,988,880,784,659];
- function chime(freq,at,duration=.42,volume=.20){
+ function chime(freq,at,duration=.42,volume=.34){
   const osc=ctx.createOscillator(),gain=ctx.createGain();
   osc.type='sine';osc.frequency.setValueAtTime(freq,at);
   const partial=ctx.createOscillator(),pg=ctx.createGain();
@@ -3125,12 +3125,12 @@ const publishedCatalog=loadPublishedCatalog().then(loaded=>{
  function startLoop(){
   if(timer||!ctx||ctx.state!=='running'||!enabled)return;
   hasStarted=true;
-  const tick=()=>{const now=ctx.currentTime+.04;chime(melody[step%melody.length],now,step%4===0?.62:.42);if(step%4===0)chime([196,220,174,196][Math.floor(step/4)%4],now,.8,.07);step++};
+  const tick=()=>{const now=ctx.currentTime+.04;chime(melody[step%melody.length],now,step%4===0?.62:.42);if(step%4===0)chime([196,220,174,196][Math.floor(step/4)%4],now,.8,.11);step++};
   tick();timer=window.setInterval(tick,560);
  }
  function attemptStart(fromGesture=false){
   if(!enabled)return;
-  if(!ctx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx=new Audio();master=ctx.createGain();master.gain.value=.14;master.connect(ctx.destination)}
+  if(!ctx){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;ctx=new Audio();master=ctx.createGain();master.gain.value=.30;master.connect(ctx.destination)}
   if(ctx.state==='running'){hasStarted=true;startLoop();return}
   if(!fromGesture||resumePending)return;
   resumePending=true;ctx.resume().then(()=>{resumePending=false;startLoop()}).catch(()=>{resumePending=false});
