@@ -2310,7 +2310,7 @@ async function admCoupons(editCode=''){
     modal(`<h2>${editing?'Editar':'Crear'} código de descuento</h2>
       <p class="mu">Define el código, el monto y el periodo de validez. Los códigos se aplican al precio del producto antes de confirmar.</p>
       <form id="coupon-admin-form" onsubmit="saveCouponAdmin(event,this)">
-        <label>Código<input name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_-]{2,31}" autocapitalize="characters" autocomplete="off" value="${esc(editing?.code||'')}" ${editing?'readonly':''} placeholder="Ej. KEN10"></label>
+        <label>Código<input name="code" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_%-]{2,31}" autocapitalize="characters" autocomplete="off" value="${esc(editing?.code||'')}" ${editing?'readonly':''} placeholder="Ej. KEN10"></label>
         <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label>Tipo de descuento<select name="type"><option value="percent" ${editing?.discount_type!=='fixed'?'selected':''}>Porcentaje (%)</option><option value="fixed" ${editing?.discount_type==='fixed'?'selected':''}>Monto fijo (S/)</option></select></label>
         <label>Descuento<input name="value" type="number" min="0.01" step="0.01" max="99.99" required value="${editing?Number(editing.discount_value):''}" placeholder="10"></label></div>
         <label>Válido desde (hora de Perú)<input name="start" type="datetime-local" required value="${editing?promotionLocal(editing.starts_at):promotionLocal(new Date().toISOString())}"></label>
@@ -2341,7 +2341,7 @@ async function saveCouponAdmin(event,form){
   const code=form.elements.code.value.trim().toUpperCase();
   const type=form.elements.type.value,value=form.elements.value.valueAsNumber;
   const start=Date.parse(form.elements.start.value+'-05:00'),end=Date.parse(form.elements.end.value+'-05:00');
-  if(!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(code))return toast('Usa 3 a 32 letras, números, guion o guion bajo.');
+  if(!/^[A-Z0-9][A-Z0-9_%-]{2,31}$/.test(code))return toast('Usa 3 a 32 letras, números, %, guion o guion bajo.');
   if(!(value>0)||type==='percent'&&value>=100)return toast('El descuento debe ser mayor a 0 y menor a 100%.');
   if(!(end>start))return toast('La fecha final debe ser posterior al inicio.');
   try{

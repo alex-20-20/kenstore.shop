@@ -1,7 +1,7 @@
 begin;
 
 create table if not exists public.ken_coupons (
-  code text primary key check (code=upper(btrim(code)) and code ~ '^[A-Z0-9][A-Z0-9_-]{2,31}$'),
+  code text primary key check (code=upper(btrim(code)) and code ~ '^[A-Z0-9][A-Z0-9_%-]{2,31}$'),
   discount_type text not null check (discount_type in ('percent','fixed')),
   discount_value numeric(8,2) not null check (discount_value>0 and (discount_type<>'percent' or discount_value<100)),
   starts_at timestamptz not null,
